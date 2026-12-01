@@ -53,6 +53,7 @@ const memberImages = {
   harper: '/images/saima/members/Harper.jpg',
   xiaoke: '/images/saima/members/Xiaoke.jpg',
   catherine: '/images/saima/members/Catherine.jpg',
+  kate: '/images/saima/members/Kate.jpg',
 } as const
 
 export const memberContent: Localized<MemberContent> = {
@@ -336,6 +337,24 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 14,
+        category: 'member-musician',
+        slug: 'kate-wang',
+        href: '/members/kate-wang',
+        name: 'Kate Wang',
+        role: 'Piano Educator & Arts Education Entrepreneur',
+        specialty: 'Piano pedagogy / Arts education management / International music pathways',
+        image: memberImages.kate,
+        summary:
+          'An accomplished piano educator and arts education professional with over 20 years of teaching experience, who studied under Professor Chen Gang.',
+        bio: [
+          'Kate Wang is an accomplished piano educator and arts education professional with over 20 years of teaching experience. She studied under Professor Chen Gang of the Shanghai Conservatory of Music, a distinguished Chinese composer and co-composer of the internationally renowned violin concerto The Butterfly Lovers.',
+          'Throughout her career, Kate has demonstrated a strong commitment to music education, artistic development and the cultivation of emerging musical talent. She founded the Xingqidian Arts Centre in China, successfully developing it into a large-scale arts education institution serving approximately 1,000 students. She also established a specialised arts education programme dedicated to preparing aspiring musicians for professional training and tertiary music studies.',
+          'In addition to her extensive teaching and educational leadership experience, Kate has actively fostered international collaboration in music education. She has established agreements for music talent development and educational pathways with several European music institutions, including the Conservatoire de Cannes in France, the Royal Conservatory of Brussels and the Royal Conservatory of Liège in Belgium.',
+          'As a member of the South Australia International Musicians Association (SAIMA), Kate brings extensive experience in piano pedagogy, arts education management and international music education. She is committed to nurturing the next generation of musicians, promoting cross-cultural artistic exchange and advancing music education within the broader community.',
+        ],
+      },
+      {
+        order: 15,
         category: 'project-operations-team',
         slug: 'catherine-jiang',
         href: '/members/catherine-jiang',
@@ -619,6 +638,23 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 14,
+        category: 'member-musician',
+        slug: 'kate-wang',
+        href: '/members/kate-wang',
+        name: 'Kate Wang',
+        role: '钢琴教育家及艺术教育创始人',
+        specialty: '钢琴教学法 / 艺术教育管理 / 国际音乐升学通道',
+        image: memberImages.kate,
+        summary: '资深钢琴教育家与艺术教育专家，拥有逾二十年教学经验，曾师从著名作曲家、《梁祝》曲作者之一上海音乐学院陈钢教授。',
+        bio: [
+          'Kate Wang 是一位经验丰富的钢琴教育家与艺术教育专家，拥有超过 20 年的钢琴教学经验。她曾师从上海音乐学院陈钢教授——中国杰出作曲家、享誉国际的小提琴协奏曲《梁祝》曲作者之一。',
+          '在她的职业生涯中，Kate 始终致力于音乐教育、艺术发展与青年音乐人才的培养。她在中国创办了星起点艺术中心（Xingqidian Arts Centre），并将其发展为拥有约 1,000 名在校生的大型艺术教育机构；同时，她还设立了专门的艺术升学培养项目，助力有志于音乐专业的学子迈向专业音乐训练与高等音乐院校深造。',
+          '除丰富的教学与教育管理经验外，Kate 还积极推动国际音乐教育合作，先后与法国戛纳音乐学院（Conservatoire de Cannes）、比利时布鲁塞尔皇家音乐学院（Royal Conservatory of Brussels）及比利时列日皇家音乐学院（Royal Conservatory of Liège）等多所欧洲音乐学府建立音乐人才培养与升学通道合作协议。',
+          '作为南澳国际音乐家协会（SAIMA）成员，Kate 为协会带来了深厚的钢琴教学法、艺术教育管理与国际音乐教育资源。她致力于培育下一代音乐人才，促进跨文化艺术交流，并在更广泛的社区中推动音乐教育的发展。',
+        ],
+      },
+      {
+        order: 15,
         category: 'project-operations-team',
         slug: 'catherine-jiang',
         href: '/members/catherine-jiang',
