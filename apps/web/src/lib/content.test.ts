@@ -9,6 +9,7 @@ import { galleryContent } from '../content/gallery'
 import { homeContent } from '../content/home'
 import { membershipContent } from '../content/membership'
 import { memberContent } from '../content/members'
+import { newsContent } from '../content/news'
 import { isPublicRouteEnabled, publicRoutePaths, sharedContent, siteImages, temporarilyDisabledPublicRoutes } from '../content/shared'
 import { youthContent } from '../content/youth'
 
@@ -27,6 +28,11 @@ const implementedPublicRoutes = new Set([
   '/choir',
   '/choir-details',
   '/choir-children',
+  '/news',
+  '/news/media-coverage',
+  '/news/awards',
+  '/news/updates',
+  '/news/press-releases',
   '/gallery',
   '/gallery-details',
   '/courses',
@@ -42,6 +48,7 @@ const pageContent = [
   eventsContent,
   youthContent,
   choirContent,
+  newsContent,
   galleryContent,
   membershipContent,
   contactContent,
@@ -63,6 +70,7 @@ describe('public site content', () => {
       'Events',
       'Youth',
       'Choir',
+      'News & Media',
       'Join',
       'Contact',
     ])
@@ -73,6 +81,7 @@ describe('public site content', () => {
       '活动',
       '青少年',
       '亲子合唱团',
+      '新闻与媒体',
       '加入我们',
       '联系我们',
     ])
@@ -80,6 +89,11 @@ describe('public site content', () => {
     for (const language of ['en', 'zh'] as const) {
       for (const item of sharedContent[language].navItems) {
         expect(implementedPublicRoutes.has(item.to)).toBe(true)
+        if ('children' in item && item.children) {
+          for (const child of item.children) {
+            expect(implementedPublicRoutes.has(child.to)).toBe(true)
+          }
+        }
       }
     }
   })
@@ -410,6 +424,71 @@ describe('public site content', () => {
           '/images/saima/choir-performances/20261016-choir-group.jpg',
         ]),
       )
+    }
+  })
+
+  it('provides News & Media content including Media Coverage, News & Updates, and under-construction pages', () => {
+    for (const language of ['en', 'zh'] as const) {
+      const news = newsContent[language]
+      expect(news.hub.cards.map((card) => card.href)).toEqual([
+        '/news/media-coverage',
+        '/news/updates',
+        '/news/awards',
+        '/news/press-releases',
+      ])
+
+      const mccsa = news.mediaCoverage.items.find((item) => item.id === 'mccsa-spring-2026')
+      expect(mccsa).toBeTruthy()
+      expect(mccsa?.url).toBe('https://mccsa.org.au/resource/community-voices-magazine/')
+      expect(mccsa?.title).toContain('Beyond Borders')
+
+      expect(news.updates.items).toHaveLength(3)
+      const updateTitles = news.updates.items.map((item) => item.title).join(' ')
+      expect(updateTitles).toContain('15,000')
+      expect(updateTitles).toContain('CASM')
+      expect(updateTitles).toContain('Grayson Rotumah')
+
+      expect(news.awards.statusBadge).toBeTruthy()
+      expect(news.pressReleases.statusBadge).toBeTruthy()
+    }
+  })
+
+  it('splits About Us into 5 organizational sections and categorizes Executive Committee and Member Musicians', () => {
+    expect(aboutContent.en.organizationSections.honoraryPresident.title).toBe('Honorary President')
+    expect(aboutContent.zh.organizationSections.honoraryPresident.title).toBe('名誉主席')
+    expect(aboutContent.en.organizationSections.executiveCommittee.title).toBe('Executive Committee')
+    expect(aboutContent.zh.organizationSections.executiveCommittee.title).toBe('理事会成员')
+    expect(aboutContent.en.organizationSections.advisoryPanel.title).toBe('Advisory Panel')
+    expect(aboutContent.zh.organizationSections.advisoryPanel.title).toBe('专业顾问团')
+    expect(aboutContent.en.organizationSections.memberMusicians.title).toBe('Member Musicians')
+    expect(aboutContent.zh.organizationSections.memberMusicians.title).toBe('音乐家会员')
+    expect(aboutContent.en.organizationSections.projectOperationsTeam.title).toBe('Project & Operations Team')
+    expect(aboutContent.zh.organizationSections.projectOperationsTeam.title).toBe('项目及运营团队')
+
+    for (const language of ['en', 'zh'] as const) {
+      const exec = memberContent[language].members.filter(
+        (member) => member.category === 'executive-committee',
+      )
+      const musicians = memberContent[language].members.filter(
+        (member) => member.category === 'member-musician',
+      )
+
+      expect(exec.map((member) => member.slug)).toEqual([
+        'elsa-yiyin-tian',
+        'callum-mcging',
+        'sonya-chong',
+        'tina-zhao',
+        'yifei-chong',
+      ])
+      expect(musicians.map((member) => member.slug)).toEqual([
+        'suraj-landge',
+        'alexandra-shepherd',
+        'yueqi-queenie-li',
+        'baoshan-wu',
+        'yishan-teresa-chen',
+        'bowen-huang',
+        'harper-ou',
+      ])
     }
   })
 })

@@ -34,6 +34,11 @@ import { Route as DashboardMemberRouteImport } from './routes/dashboard.member'
 import { Route as DashboardVisitorRouteImport } from './routes/dashboard.visitor'
 import { Route as EventsEventIdRouteImport } from './routes/events_.$eventId'
 import { Route as MembersSlugRouteImport } from './routes/members.$slug'
+import { Route as NewsIndexRouteImport } from './routes/news.index'
+import { Route as NewsAwardsRouteImport } from './routes/news.awards'
+import { Route as NewsMediaCoverageRouteImport } from './routes/news.media-coverage'
+import { Route as NewsPressReleasesRouteImport } from './routes/news.press-releases'
+import { Route as NewsUpdatesRouteImport } from './routes/news.updates'
 import { Route as DashboardAdminApplicationsRouteImport } from './routes/dashboard.admin.applications'
 import { Route as DashboardAdminBookingsRouteImport } from './routes/dashboard.admin.bookings'
 import { Route as DashboardAdminEventsRouteImport } from './routes/dashboard.admin.events'
@@ -176,6 +181,31 @@ const MembersSlugRoute = MembersSlugRouteImport.update({
   path: '/members/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewsIndexRoute = NewsIndexRouteImport.update({
+  id: '/news/',
+  path: '/news/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsAwardsRoute = NewsAwardsRouteImport.update({
+  id: '/news/awards',
+  path: '/news/awards',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsMediaCoverageRoute = NewsMediaCoverageRouteImport.update({
+  id: '/news/media-coverage',
+  path: '/news/media-coverage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsPressReleasesRoute = NewsPressReleasesRouteImport.update({
+  id: '/news/press-releases',
+  path: '/news/press-releases',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsUpdatesRoute = NewsUpdatesRouteImport.update({
+  id: '/news/updates',
+  path: '/news/updates',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardAdminApplicationsRoute =
   DashboardAdminApplicationsRouteImport.update({
     id: '/applications',
@@ -292,6 +322,11 @@ export interface FileRoutesByFullPath {
   '/dashboard/visitor': typeof DashboardVisitorRouteWithChildren
   '/events/$eventId': typeof EventsEventIdRoute
   '/members/$slug': typeof MembersSlugRoute
+  '/news/awards': typeof NewsAwardsRoute
+  '/news/media-coverage': typeof NewsMediaCoverageRoute
+  '/news/press-releases': typeof NewsPressReleasesRoute
+  '/news/updates': typeof NewsUpdatesRoute
+  '/news/': typeof NewsIndexRoute
   '/dashboard/admin/applications': typeof DashboardAdminApplicationsRoute
   '/dashboard/admin/bookings': typeof DashboardAdminBookingsRoute
   '/dashboard/admin/events': typeof DashboardAdminEventsRoute
@@ -335,6 +370,11 @@ export interface FileRoutesByTo {
   '/dashboard/visitor': typeof DashboardVisitorRouteWithChildren
   '/events/$eventId': typeof EventsEventIdRoute
   '/members/$slug': typeof MembersSlugRoute
+  '/news/awards': typeof NewsAwardsRoute
+  '/news/media-coverage': typeof NewsMediaCoverageRoute
+  '/news/press-releases': typeof NewsPressReleasesRoute
+  '/news/updates': typeof NewsUpdatesRoute
+  '/news': typeof NewsIndexRoute
   '/dashboard/admin/applications': typeof DashboardAdminApplicationsRoute
   '/dashboard/admin/bookings': typeof DashboardAdminBookingsRoute
   '/dashboard/admin/events': typeof DashboardAdminEventsRoute
@@ -379,6 +419,11 @@ export interface FileRoutesById {
   '/dashboard/visitor': typeof DashboardVisitorRouteWithChildren
   '/events_/$eventId': typeof EventsEventIdRoute
   '/members/$slug': typeof MembersSlugRoute
+  '/news/awards': typeof NewsAwardsRoute
+  '/news/media-coverage': typeof NewsMediaCoverageRoute
+  '/news/press-releases': typeof NewsPressReleasesRoute
+  '/news/updates': typeof NewsUpdatesRoute
+  '/news/': typeof NewsIndexRoute
   '/dashboard/admin/applications': typeof DashboardAdminApplicationsRoute
   '/dashboard/admin/bookings': typeof DashboardAdminBookingsRoute
   '/dashboard/admin/events': typeof DashboardAdminEventsRoute
@@ -424,6 +469,11 @@ export interface FileRouteTypes {
     | '/dashboard/visitor'
     | '/events/$eventId'
     | '/members/$slug'
+    | '/news/awards'
+    | '/news/media-coverage'
+    | '/news/press-releases'
+    | '/news/updates'
+    | '/news/'
     | '/dashboard/admin/applications'
     | '/dashboard/admin/bookings'
     | '/dashboard/admin/events'
@@ -467,6 +517,11 @@ export interface FileRouteTypes {
     | '/dashboard/visitor'
     | '/events/$eventId'
     | '/members/$slug'
+    | '/news/awards'
+    | '/news/media-coverage'
+    | '/news/press-releases'
+    | '/news/updates'
+    | '/news'
     | '/dashboard/admin/applications'
     | '/dashboard/admin/bookings'
     | '/dashboard/admin/events'
@@ -510,6 +565,11 @@ export interface FileRouteTypes {
     | '/dashboard/visitor'
     | '/events_/$eventId'
     | '/members/$slug'
+    | '/news/awards'
+    | '/news/media-coverage'
+    | '/news/press-releases'
+    | '/news/updates'
+    | '/news/'
     | '/dashboard/admin/applications'
     | '/dashboard/admin/bookings'
     | '/dashboard/admin/events'
@@ -551,6 +611,11 @@ export interface RootRouteChildren {
   AuthCallbackRoute: typeof AuthCallbackRoute
   EventsEventIdRoute: typeof EventsEventIdRoute
   MembersSlugRoute: typeof MembersSlugRoute
+  NewsAwardsRoute: typeof NewsAwardsRoute
+  NewsMediaCoverageRoute: typeof NewsMediaCoverageRoute
+  NewsPressReleasesRoute: typeof NewsPressReleasesRoute
+  NewsUpdatesRoute: typeof NewsUpdatesRoute
+  NewsIndexRoute: typeof NewsIndexRoute
   EventsEventIdTicketsStatusRoute: typeof EventsEventIdTicketsStatusRoute
 }
 
@@ -729,6 +794,41 @@ declare module '@tanstack/react-router' {
       path: '/members/$slug'
       fullPath: '/members/$slug'
       preLoaderRoute: typeof MembersSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news/': {
+      id: '/news/'
+      path: '/news'
+      fullPath: '/news/'
+      preLoaderRoute: typeof NewsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news/awards': {
+      id: '/news/awards'
+      path: '/news/awards'
+      fullPath: '/news/awards'
+      preLoaderRoute: typeof NewsAwardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news/media-coverage': {
+      id: '/news/media-coverage'
+      path: '/news/media-coverage'
+      fullPath: '/news/media-coverage'
+      preLoaderRoute: typeof NewsMediaCoverageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news/press-releases': {
+      id: '/news/press-releases'
+      path: '/news/press-releases'
+      fullPath: '/news/press-releases'
+      preLoaderRoute: typeof NewsPressReleasesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news/updates': {
+      id: '/news/updates'
+      path: '/news/updates'
+      fullPath: '/news/updates'
+      preLoaderRoute: typeof NewsUpdatesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard/admin/applications': {
@@ -944,6 +1044,11 @@ const rootRouteChildren: RootRouteChildren = {
   AuthCallbackRoute: AuthCallbackRoute,
   EventsEventIdRoute: EventsEventIdRoute,
   MembersSlugRoute: MembersSlugRoute,
+  NewsAwardsRoute: NewsAwardsRoute,
+  NewsMediaCoverageRoute: NewsMediaCoverageRoute,
+  NewsPressReleasesRoute: NewsPressReleasesRoute,
+  NewsUpdatesRoute: NewsUpdatesRoute,
+  NewsIndexRoute: NewsIndexRoute,
   EventsEventIdTicketsStatusRoute: EventsEventIdTicketsStatusRoute,
 }
 export const routeTree = rootRouteImport

@@ -1,7 +1,10 @@
 import type { Localized } from './types'
 
+export type MemberCategory = 'executive-committee' | 'member-musician'
+
 export type MemberProfile = {
   order: number
+  category: MemberCategory
   slug: string
   href: string
   name: string
@@ -69,6 +72,7 @@ export const memberContent: Localized<MemberContent> = {
     members: [
       {
         order: 1,
+        category: 'executive-committee',
         slug: 'elsa-yiyin-tian',
         href: '/members/elsa-yiyin-tian',
         name: 'Elsa Tian',
@@ -94,6 +98,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 2,
+        category: 'executive-committee',
         slug: 'callum-mcging',
         href: '/members/callum-mcging',
         name: 'Callum McGing',
@@ -112,6 +117,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 3,
+        category: 'executive-committee',
         slug: 'sonya-chong',
         href: '/members/sonya-chong',
         name: 'Sonya Chong',
@@ -132,6 +138,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 4,
+        category: 'member-musician',
         slug: 'suraj-landge',
         href: '/members/suraj-landge',
         name: 'Suraj Landge',
@@ -150,6 +157,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 5,
+        category: 'member-musician',
         slug: 'alexandra-shepherd',
         href: '/members/alexandra-shepherd',
         name: 'Alexandra Shepherd',
@@ -166,6 +174,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 6,
+        category: 'executive-committee',
         slug: 'tina-zhao',
         href: '/members/tina-zhao',
         name: 'Tina Zhao',
@@ -185,6 +194,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 7,
+        category: 'executive-committee',
         slug: 'yifei-chong',
         href: '/members/yifei-chong',
         name: 'Evelyn Chong',
@@ -203,6 +213,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 8,
+        category: 'member-musician',
         slug: 'yueqi-queenie-li',
         href: '/members/yueqi-queenie-li',
         name: 'Queenie Li',
@@ -224,6 +235,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 9,
+        category: 'member-musician',
         slug: 'baoshan-wu',
         href: '/members/baoshan-wu',
         name: 'Baoshan Wu',
@@ -244,6 +256,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 10,
+        category: 'member-musician',
         slug: 'yishan-teresa-chen',
         href: '/members/yishan-teresa-chen',
         name: 'Teresa Chen',
@@ -262,6 +275,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 11,
+        category: 'member-musician',
         slug: 'bowen-huang',
         href: '/members/bowen-huang',
         name: 'Bowen Huang',
@@ -281,6 +295,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 12,
+        category: 'member-musician',
         slug: 'harper-ou',
         href: '/members/harper-ou',
         name: 'Harper Ou',
@@ -317,6 +332,7 @@ export const memberContent: Localized<MemberContent> = {
     members: [
       {
         order: 1,
+        category: 'executive-committee',
         slug: 'elsa-yiyin-tian',
         href: '/members/elsa-yiyin-tian',
         name: 'Elsa Yiyin Tian',
@@ -341,6 +357,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 2,
+        category: 'executive-committee',
         slug: 'callum-mcging',
         href: '/members/callum-mcging',
         name: 'Callum McGing',
@@ -358,6 +375,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 3,
+        category: 'executive-committee',
         slug: 'sonya-chong',
         href: '/members/sonya-chong',
         name: 'Sonya Chong',
@@ -377,6 +395,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 4,
+        category: 'member-musician',
         slug: 'suraj-landge',
         href: '/members/suraj-landge',
         name: 'Suraj Landge',
@@ -394,6 +413,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 5,
+        category: 'member-musician',
         slug: 'alexandra-shepherd',
         href: '/members/alexandra-shepherd',
         name: 'Alexandra Shepherd',
@@ -409,6 +429,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 6,
+        category: 'executive-committee',
         slug: 'tina-zhao',
         href: '/members/tina-zhao',
         name: 'Tina Zhao',
@@ -427,6 +448,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 7,
+        category: 'executive-committee',
         slug: 'yifei-chong',
         href: '/members/yifei-chong',
         name: 'Yifei Chong',
@@ -444,6 +466,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 8,
+        category: 'member-musician',
         slug: 'yueqi-queenie-li',
         href: '/members/yueqi-queenie-li',
         name: 'Yueqi Li',
@@ -464,6 +487,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 9,
+        category: 'member-musician',
         slug: 'baoshan-wu',
         href: '/members/baoshan-wu',
         name: 'Baoshan Wu',
@@ -483,6 +507,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 10,
+        category: 'member-musician',
         slug: 'yishan-teresa-chen',
         href: '/members/yishan-teresa-chen',
         name: 'Yishan Chen',
@@ -500,6 +525,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 11,
+        category: 'member-musician',
         slug: 'bowen-huang',
         href: '/members/bowen-huang',
         name: 'Bowen Huang',
@@ -518,6 +544,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 12,
+        category: 'member-musician',
         slug: 'harper-ou',
         href: '/members/harper-ou',
         name: 'Harper Ou',

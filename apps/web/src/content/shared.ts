@@ -32,6 +32,16 @@ export const sharedContent = {
       { label: 'Events', to: '/events' },
       { label: 'Youth', to: '/youth' },
       { label: 'Choir', to: '/choir' },
+      {
+        label: 'News & Media',
+        to: '/news',
+        children: [
+          { label: 'Media Coverage', to: '/news/media-coverage' },
+          { label: 'Awards & Recognition', to: '/news/awards' },
+          { label: 'News & Updates', to: '/news/updates' },
+          { label: 'Press Releases', to: '/news/press-releases' },
+        ],
+      },
       ...(isPublicRouteEnabled('/gallery') ? [{ label: 'Gallery', to: '/gallery' }] : []),
       ...(isPublicRouteEnabled('/courses') ? [{ label: 'Courses', to: '/courses' }] : []),
       { label: 'Join', to: '/membership' },
@@ -86,6 +96,16 @@ export const sharedContent = {
       { label: '活动', to: '/events' },
       { label: '青少年', to: '/youth' },
       { label: '亲子合唱团', to: '/choir' },
+      {
+        label: '新闻与媒体',
+        to: '/news',
+        children: [
+          { label: '媒体报道', to: '/news/media-coverage' },
+          { label: '荣誉与奖项', to: '/news/awards' },
+          { label: '协会新闻', to: '/news/updates' },
+          { label: '新闻稿', to: '/news/press-releases' },
+        ],
+      },
       ...(isPublicRouteEnabled('/gallery') ? [{ label: '照片与媒体', to: '/gallery' }] : []),
       ...(isPublicRouteEnabled('/courses') ? [{ label: '课程', to: '/courses' }] : []),
       { label: '加入我们', to: '/membership' },
@@ -134,7 +154,11 @@ export const sharedContent = {
     fullName: string
     ariaHome: string
   }
-  navItems: Array<{ label: string; to: string }>
+  navItems: Array<{
+    label: string
+    to: string
+    children?: ReadonlyArray<{ label: string; to: string }>
+  }>
   auth: Record<'fallbackUser' | 'openUserMenu' | 'dashboard' | 'login' | 'signOut', string>
   language: Record<'trigger' | 'english' | 'chinese' | 'label', string>
   footer: {

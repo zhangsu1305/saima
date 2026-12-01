@@ -20,6 +20,15 @@ type AboutContent = {
     artisticVision: string
     aim: string
   }
+  organizationSections: {
+    eyebrow: string
+    toBeAnnounced: string
+    honoraryPresident: { id: string; title: string; description: string }
+    executiveCommittee: { id: string; title: string; description: string }
+    advisoryPanel: { id: string; title: string; description: string }
+    memberMusicians: { id: string; title: string; description: string }
+    projectOperationsTeam: { id: string; title: string; description: string }
+  }
   cta: {
     title: string
     primaryAction: string
@@ -118,6 +127,40 @@ export const aboutContent: Localized<AboutContent> = {
       artisticVision: 'Artistic vision',
       aim: 'Aim',
     },
+    organizationSections: {
+      eyebrow: 'Organisation',
+      toBeAnnounced: 'Appointments to be announced',
+      honoraryPresident: {
+        id: 'honorary-president',
+        title: 'Honorary President',
+        description:
+          'Distinguished honorary leadership supporting SAIMA’s cultural mission and community outreach.',
+      },
+      executiveCommittee: {
+        id: 'executive-committee',
+        title: 'Executive Committee',
+        description:
+          'Association office bearers and committee members guiding governance, artistic direction, and community programs.',
+      },
+      advisoryPanel: {
+        id: 'advisory-panel',
+        title: 'Advisory Panel',
+        description:
+          'Specialist music, academic, and cultural advisors providing strategic guidance across SAIMA initiatives.',
+      },
+      memberMusicians: {
+        id: 'member-musicians',
+        title: 'Member Musicians',
+        description:
+          'Performing artists and dedicated music educators sharing their craft through concerts, teaching, and workshops.',
+      },
+      projectOperationsTeam: {
+        id: 'project-operations-team',
+        title: 'Project & Operations Team',
+        description:
+          'Coordinators, stage managers, and production volunteers supporting concerts and community projects.',
+      },
+    },
     cta: {
       title: 'Join the movement.',
       primaryAction: 'Become a member',
@@ -211,6 +254,35 @@ export const aboutContent: Localized<AboutContent> = {
     labels: {
       artisticVision: '艺术愿景',
       aim: '目标',
+    },
+    organizationSections: {
+      eyebrow: '组织架构',
+      toBeAnnounced: '人选待公布',
+      honoraryPresident: {
+        id: 'honorary-president',
+        title: '名誉主席',
+        description: '支持南澳国际音乐家协会文化使命与社区公益发展的荣誉领军人物。',
+      },
+      executiveCommittee: {
+        id: 'executive-committee',
+        title: '理事会成员',
+        description: '负责协会治理、艺术方向与社区文化项目统筹的核心理事与负责人。',
+      },
+      advisoryPanel: {
+        id: 'advisory-panel',
+        title: '专业顾问团',
+        description: '为协会跨文化交流、艺术水准与教育项目提供专业指导的音乐、学术与文化顾问。',
+      },
+      memberMusicians: {
+        id: 'member-musicians',
+        title: '音乐家会员',
+        description: '通过音乐会演出、专业教学与工作坊深耕音乐艺术与社区教育的演奏家与教师团队。',
+      },
+      projectOperationsTeam: {
+        id: 'project-operations-team',
+        title: '项目及运营团队',
+        description: '支持音乐会制作、舞台管理与社区项目落地的统筹及运营志愿团队。',
+      },
     },
     cta: {
       title: '加入我们的行动。',

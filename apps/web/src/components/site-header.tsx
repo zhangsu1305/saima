@@ -1,5 +1,5 @@
-import { Link, useNavigate } from '@tanstack/react-router'
-import { Globe2, LayoutDashboard, LogIn, LogOut } from 'lucide-react'
+import { Link, useNavigate, useRouterState } from '@tanstack/react-router'
+import { ChevronDown, Globe2, LayoutDashboard, LogIn, LogOut } from 'lucide-react'
 import { useMemo } from 'react'
 
 import { useAuth } from './auth-provider'
@@ -18,6 +18,7 @@ import {
 
 export function SiteHeader() {
   const navigate = useNavigate()
+  const pathname = useRouterState({ select: (state) => state.location.pathname })
   const { loading, user, profile, signOut: authSignOut } = useAuth()
   const { language, setLanguage } = useLanguage()
   const content = sharedContent[language]
@@ -60,11 +61,36 @@ export function SiteHeader() {
         </span>
       </Link>
       <nav aria-label="Primary navigation">
-        {content.navItems.map((item) => (
-          <Link key={item.to} to={item.to} className="nav-link" activeProps={{ className: 'active' }}>
-            {item.label}
-          </Link>
-        ))}
+        {content.navItems.map((item) =>
+          'children' in item && item.children?.length ? (
+            <DropdownMenu key={item.to}>
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  className={`nav-link nav-dropdown-trigger ${pathname.startsWith(item.to) ? 'active' : ''}`}
+                >
+                  {item.label}
+                  <ChevronDown size={14} aria-hidden="true" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start">
+                <DropdownMenuItem asChild>
+                  <Link to={item.to}>{item.label}</Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                {item.children.map((child) => (
+                  <DropdownMenuItem key={child.to} asChild>
+                    <Link to={child.to}>{child.label}</Link>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <Link key={item.to} to={item.to} className="nav-link" activeProps={{ className: 'active' }}>
+              {item.label}
+            </Link>
+          ),
+        )}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button className="language-trigger" size="sm" variant="outline" aria-label={content.language.label}>

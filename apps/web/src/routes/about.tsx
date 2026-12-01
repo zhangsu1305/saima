@@ -1,10 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Users } from 'lucide-react'
 
 import { useLanguage } from '../components/language-provider'
 import { Button } from '../components/ui/button'
 import { aboutContent } from '../content/about'
-import { memberContent } from '../content/members'
+import { memberContent, type MemberProfile } from '../content/members'
 
 export const Route = createFileRoute('/about')({ component: About })
 
@@ -14,6 +14,17 @@ function About() {
   const membersContent = memberContent[language]
   const members = [...membersContent.members].sort((left, right) => left.order - right.order)
   const founder = members[0]
+  const executiveCommittee = members.filter((member) => member.category === 'executive-committee')
+  const memberMusicians = members.filter((member) => member.category === 'member-musician')
+  const org = content.organizationSections
+
+  const sectionAnchors = [
+    org.honoraryPresident,
+    org.executiveCommittee,
+    org.advisoryPanel,
+    org.memberMusicians,
+    org.projectOperationsTeam,
+  ]
 
   return (
     <main className="public-page">
@@ -48,49 +59,60 @@ function About() {
         </div>
       </section>
 
-      {/*<section className="public-section tone-band values-band">
-        <div className="section-heading centered">
-          <span className="eyebrow">{mission.eyebrow}</span>
-          <h2>{mission.title}</h2>
-        </div>
-        <div className="pillar-grid">
-          {mission.values.map((item, index) => {
-            const Icon = icons[index] ?? HeartHandshake
-            return (
-              <article className="pillar-card" key={item.title}>
-                <span className="icon-disc">
-                  <Icon size={24} aria-hidden="true" />
-                </span>
-                <h3>{item.title}</h3>
-                <p>{item.summary}</p>
-              </article>
-            )
-          })}
-        </div>
-      </section>*/}
-
-      <section className="public-section gallery-strip">
-        <div className="section-heading">
-          <span className="eyebrow">{membersContent.labels.eyebrow}</span>
-          <h2>{content.sections[2]?.title}</h2>
-          <p>{content.sections[2]?.paragraphs?.[0]}</p>
-        </div>
-        <div className="member-grid">
-          {members.map((member) => (
-            <article className="member-card" key={member.slug}>
-              <a href={member.href}>
-                <img src={member.image} alt={member.name} />
-                <span>{member.role}</span>
-                <h3>{member.name}</h3>
-                <p>{member.summary}</p>
-                <strong>
-                  {membersContent.labels.viewProfile} <ArrowRight size={16} />
-                </strong>
+      <nav className="about-org-subnav" aria-label={org.eyebrow}>
+        <div className="about-org-subnav-inner">
+          <span className="eyebrow">{org.eyebrow}</span>
+          <div className="about-org-subnav-links">
+            {sectionAnchors.map((section) => (
+              <a key={section.id} href={`#${section.id}`} className="about-org-pill">
+                {section.title}
               </a>
-            </article>
-          ))}
+            ))}
+          </div>
         </div>
+      </nav>
+
+      <EmptyOrgSection
+        id={org.honoraryPresident.id}
+        eyebrow={org.eyebrow}
+        title={org.honoraryPresident.title}
+        description={org.honoraryPresident.description}
+        status={org.toBeAnnounced}
+      />
+
+      <section className="public-section gallery-strip" id={org.executiveCommittee.id}>
+        <div className="section-heading">
+          <span className="eyebrow">{org.eyebrow}</span>
+          <h2>{org.executiveCommittee.title}</h2>
+          <p>{org.executiveCommittee.description}</p>
+        </div>
+        <MemberGrid members={executiveCommittee} viewProfileLabel={membersContent.labels.viewProfile} />
       </section>
+
+      <EmptyOrgSection
+        id={org.advisoryPanel.id}
+        eyebrow={org.eyebrow}
+        title={org.advisoryPanel.title}
+        description={org.advisoryPanel.description}
+        status={org.toBeAnnounced}
+      />
+
+      <section className="public-section gallery-strip" id={org.memberMusicians.id}>
+        <div className="section-heading">
+          <span className="eyebrow">{org.eyebrow}</span>
+          <h2>{org.memberMusicians.title}</h2>
+          <p>{org.memberMusicians.description}</p>
+        </div>
+        <MemberGrid members={memberMusicians} viewProfileLabel={membersContent.labels.viewProfile} />
+      </section>
+
+      <EmptyOrgSection
+        id={org.projectOperationsTeam.id}
+        eyebrow={org.eyebrow}
+        title={org.projectOperationsTeam.title}
+        description={org.projectOperationsTeam.description}
+        status={org.toBeAnnounced}
+      />
 
       <section className="public-section cta-row">
         <h2>{content.cta.title}</h2>
@@ -106,5 +128,59 @@ function About() {
         </div>
       </section>
     </main>
+  )
+}
+
+function MemberGrid({
+  members,
+  viewProfileLabel,
+}: {
+  members: MemberProfile[]
+  viewProfileLabel: string
+}) {
+  return (
+    <div className="member-grid">
+      {members.map((member) => (
+        <article className="member-card" key={member.slug}>
+          <a href={member.href}>
+            <img src={member.image} alt={member.name} />
+            <span>{member.role}</span>
+            <h3>{member.name}</h3>
+            <p>{member.summary}</p>
+            <strong>
+              {viewProfileLabel} <ArrowRight size={16} />
+            </strong>
+          </a>
+        </article>
+      ))}
+    </div>
+  )
+}
+
+function EmptyOrgSection({
+  id,
+  eyebrow,
+  title,
+  description,
+  status,
+}: {
+  id: string
+  eyebrow: string
+  title: string
+  description: string
+  status: string
+}) {
+  return (
+    <section className="public-section about-org-empty-section" id={id}>
+      <div className="section-heading">
+        <span className="eyebrow">{eyebrow}</span>
+        <h2>{title}</h2>
+        <p>{description}</p>
+      </div>
+      <div className="about-org-placeholder">
+        <Users size={20} aria-hidden="true" />
+        <span>{status}</span>
+      </div>
+    </section>
   )
 }
