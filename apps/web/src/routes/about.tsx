@@ -13,12 +13,12 @@ function About() {
   const content = aboutContent[language]
   const membersContent = memberContent[language]
   const members = [...membersContent.members].sort((left, right) => left.order - right.order)
+  const founder = members[0]
   const executiveCommittee = members.filter((member) => member.category === 'executive-committee')
   const memberMusicians = members.filter((member) => member.category === 'member-musician')
   const org = content.organizationSections
 
   const sectionAnchors = [
-    org.honoraryPresident,
     org.executiveCommittee,
     org.advisoryPanel,
     org.memberMusicians,
@@ -40,6 +40,24 @@ function About() {
         </div>
       </section>
 
+      <section className="public-section editorial-split">
+        <div className="portrait-stack">
+          <img src={founder?.image} alt={founder?.name ?? ''} />
+          <p>{founder?.role}</p>
+        </div>
+        <div className="section-copy">
+          <span className="eyebrow">{content.labels.artisticVision}</span>
+          <h2>{founder?.name}</h2>
+          <p className="lead dark">{founder?.specialty}</p>
+          <p>{founder?.summary}</p>
+          <Button asChild variant="outline">
+            <a href={founder?.href}>
+              {membersContent.labels.viewProfile} <ArrowRight size={16} />
+            </a>
+          </Button>
+        </div>
+      </section>
+
       <nav className="about-org-subnav" aria-label={org.eyebrow}>
         <div className="about-org-subnav-inner">
           <span className="eyebrow">{org.eyebrow}</span>
@@ -52,14 +70,6 @@ function About() {
           </div>
         </div>
       </nav>
-
-      <EmptyOrgSection
-        id={org.honoraryPresident.id}
-        eyebrow={org.eyebrow}
-        title={org.honoraryPresident.title}
-        description={org.honoraryPresident.description}
-        status={org.toBeAnnounced}
-      />
 
       <section className="public-section gallery-strip" id={org.executiveCommittee.id}>
         <div className="section-heading">

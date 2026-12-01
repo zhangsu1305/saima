@@ -51,6 +51,7 @@ const memberImages = {
   teresa: '/images/saima/members/Teresa.jpg',
   bowen: '/images/saima/members/Bowen.jpg',
   harper: '/images/saima/members/Harper.jpg',
+  xiaoke: '/images/saima/members/Xiaoke.jpg',
 } as const
 
 export const memberContent: Localized<MemberContent> = {
@@ -137,7 +138,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 4,
+        order: 7,
         category: 'member-musician',
         slug: 'suraj-landge',
         href: '/members/suraj-landge',
@@ -156,7 +157,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 5,
+        order: 8,
         category: 'member-musician',
         slug: 'alexandra-shepherd',
         href: '/members/alexandra-shepherd',
@@ -173,7 +174,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 6,
+        order: 4,
         category: 'executive-committee',
         slug: 'tina-zhao',
         href: '/members/tina-zhao',
@@ -193,7 +194,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 7,
+        order: 5,
         category: 'executive-committee',
         slug: 'yifei-chong',
         href: '/members/yifei-chong',
@@ -212,7 +213,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 8,
+        order: 6,
         category: 'member-musician',
         slug: 'yueqi-queenie-li',
         href: '/members/yueqi-queenie-li',
@@ -257,6 +258,25 @@ export const memberContent: Localized<MemberContent> = {
       {
         order: 10,
         category: 'member-musician',
+        slug: 'xiaoke-yang',
+        href: '/members/xiaoke-yang',
+        name: 'Xiaoke Yang',
+        role: 'Pianist, Collaborative Pianist and Educator',
+        specialty: 'Piano performance / Collaborative piano / AMEB & ABRSM accompaniment',
+        email: 'xiaokeyang2023@gmail.com',
+        image: memberImages.xiaoke,
+        summary:
+          'A pianist, collaborative pianist and educator holding a Master of Music (Piano Performance) from the University of Adelaide.',
+        bio: [
+          'Xiaoke Yang is a professional pianist, collaborative pianist, and piano educator. She holds a Master of Music in Piano Performance from the University of Adelaide and a Bachelor of Musicology and Music Education from the Wuhan Conservatory of Music.',
+          'Experienced across solo performance, collaborative rehearsals, and music education, Xiaoke regularly partners with vocalists, instrumentalists, choirs, and ensembles for recitals, competitions, and AMEB examinations.',
+          'Her performance and community engagement highlights include collaborative recitals in Wuhan, choral accompaniment at the 16th China International Chorus Festival — where she received an Outstanding Choir Accompaniment award — and the “Music for Healing” charity benefit concert at the Affiliated Hospital of Wuhan University.',
+          'In Adelaide, Xiaoke teaches one-to-one piano and provides collaborative accompaniment at the South Australia Music & Art Academy and iMusic Space (Multicultural Arts Centre Australia), supporting students in technique, repertoire preparation, and musical expression.',
+        ],
+      },
+      {
+        order: 11,
+        category: 'member-musician',
         slug: 'yishan-teresa-chen',
         href: '/members/yishan-teresa-chen',
         name: 'Teresa Chen',
@@ -274,7 +294,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 11,
+        order: 12,
         category: 'member-musician',
         slug: 'bowen-huang',
         href: '/members/bowen-huang',
@@ -294,7 +314,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 12,
+        order: 13,
         category: 'member-musician',
         slug: 'harper-ou',
         href: '/members/harper-ou',
@@ -394,7 +414,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 4,
+        order: 7,
         category: 'member-musician',
         slug: 'suraj-landge',
         href: '/members/suraj-landge',
@@ -412,7 +432,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 5,
+        order: 8,
         category: 'member-musician',
         slug: 'alexandra-shepherd',
         href: '/members/alexandra-shepherd',
@@ -428,7 +448,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 6,
+        order: 4,
         category: 'executive-committee',
         slug: 'tina-zhao',
         href: '/members/tina-zhao',
@@ -447,7 +467,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 7,
+        order: 5,
         category: 'executive-committee',
         slug: 'yifei-chong',
         href: '/members/yifei-chong',
@@ -465,7 +485,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 8,
+        order: 6,
         category: 'member-musician',
         slug: 'yueqi-queenie-li',
         href: '/members/yueqi-queenie-li',
@@ -508,6 +528,24 @@ export const memberContent: Localized<MemberContent> = {
       {
         order: 10,
         category: 'member-musician',
+        slug: 'xiaoke-yang',
+        href: '/members/xiaoke-yang',
+        name: 'Xiaoke Yang',
+        role: '钢琴家、合作钢琴家及教师',
+        specialty: '钢琴表演 / 合作钢琴 / AMEB 与 ABRSM 考级伴奏',
+        email: 'xiaokeyang2023@gmail.com',
+        image: memberImages.xiaoke,
+        summary: '钢琴家、合作钢琴家与钢琴教师，拥有阿德莱德大学钢琴表演硕士学位及武汉音乐学院音乐教育学士学位。',
+        bio: [
+          '杨晓可（Xiaoke Yang）是一位专业钢琴家、合作钢琴家及钢琴教育工作者。她拥有阿德莱德大学（The University of Adelaide）钢琴表演音乐硕士学位，以及武汉音乐学院音乐学与音乐教育学士学位。',
+          '她拥有丰富的独奏、艺术指导与音乐教学经验，长期与声乐歌者、器乐演奏者、合唱团及室内乐重奏合作，担任音乐会、比赛及 AMEB 考级的钢琴伴奏。',
+          '她的演出与公益经历包括多场主题合作音乐会、第十六届中国国际合唱节合唱伴奏（荣获“优秀合唱伴奏”奖项），以及在武汉大学附属医院举办的“Music for Healing”公益慈善演出。',
+          '在阿德莱德，Xiaoke 于 South Australia Music & Art Academy 与 iMusic Space（澳大利亚多元文化艺术中心）担任全职钢琴教师及艺术指导，致力于帮助学生夯实演奏技巧、准备考级曲目并提升音乐表现力。',
+        ],
+      },
+      {
+        order: 11,
+        category: 'member-musician',
         slug: 'yishan-teresa-chen',
         href: '/members/yishan-teresa-chen',
         name: 'Yishan Chen',
@@ -524,7 +562,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 11,
+        order: 12,
         category: 'member-musician',
         slug: 'bowen-huang',
         href: '/members/bowen-huang',
@@ -543,7 +581,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 12,
+        order: 13,
         category: 'member-musician',
         slug: 'harper-ou',
         href: '/members/harper-ou',
