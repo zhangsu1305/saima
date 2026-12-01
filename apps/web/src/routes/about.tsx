@@ -13,7 +13,6 @@ function About() {
   const content = aboutContent[language]
   const membersContent = memberContent[language]
   const members = [...membersContent.members].sort((left, right) => left.order - right.order)
-  const founder = members[0]
   const executiveCommittee = members.filter((member) => member.category === 'executive-committee')
   const memberMusicians = members.filter((member) => member.category === 'member-musician')
   const org = content.organizationSections
@@ -36,24 +35,6 @@ function About() {
           <Button asChild variant="outline">
             <a href="/about-details">
               {content.detailAction} <ArrowRight size={16} />
-            </a>
-          </Button>
-        </div>
-      </section>
-
-      <section className="public-section editorial-split">
-        <div className="portrait-stack">
-          <img src={founder?.image} alt={founder?.name ?? ''} />
-          <p>{founder?.role}</p>
-        </div>
-        <div className="section-copy">
-          <span className="eyebrow">{content.labels.artisticVision}</span>
-          <h2>{founder?.name}</h2>
-          <p className="lead dark">{founder?.specialty}</p>
-          <p>{founder?.summary}</p>
-          <Button asChild variant="outline">
-            <a href={founder?.href}>
-              {membersContent.labels.viewProfile} <ArrowRight size={16} />
             </a>
           </Button>
         </div>
