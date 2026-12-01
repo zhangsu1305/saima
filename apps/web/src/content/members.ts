@@ -1,6 +1,6 @@
 import type { Localized } from './types'
 
-export type MemberCategory = 'executive-committee' | 'member-musician'
+export type MemberCategory = 'executive-committee' | 'member-musician' | 'project-operations-team'
 
 export type MemberProfile = {
   order: number
@@ -52,6 +52,7 @@ const memberImages = {
   bowen: '/images/saima/members/Bowen.jpg',
   harper: '/images/saima/members/Harper.jpg',
   xiaoke: '/images/saima/members/Xiaoke.jpg',
+  catherine: '/images/saima/members/Catherine.jpg',
 } as const
 
 export const memberContent: Localized<MemberContent> = {
@@ -333,6 +334,23 @@ export const memberContent: Localized<MemberContent> = {
           'Her educational background and performance experience provide a strong foundation for both concert performance and music education.',
         ],
       },
+      {
+        order: 14,
+        category: 'project-operations-team',
+        slug: 'catherine-jiang',
+        href: '/members/catherine-jiang',
+        name: 'Catherine Jiang',
+        role: 'Head of External Relations & Director of Community Engagement and Events',
+        specialty: 'External relations / Community engagement / Event delivery',
+        image: memberImages.catherine,
+        summary:
+          'Leads SAIMA’s external relations, community engagement and events across Adelaide in both English and Mandarin.',
+        bio: [
+          'Catherine Jiang leads SAIMA’s external relations, community engagement and events. She develops partnerships with community and cultural organisations and supports the planning and delivery of concerts and community programs across Adelaide.',
+          'Working in both English and Mandarin, Catherine helps SAIMA reach diverse audiences and create opportunities for young people to participate in the arts as performers, volunteers and leaders.',
+          'Catherine holds a Graduate Certificate in Early Childhood Education and is currently completing a Master of Teaching.',
+        ],
+      },
     ],
   },
   zh: {
@@ -597,6 +615,22 @@ export const memberContent: Localized<MemberContent> = {
           '本科期间，她接受了古筝演奏、音乐诠释、重奏合作、舞台表演和中国传统音乐等方面的全面专业训练。',
           '凭借近二十年的音乐训练，Harper 兼具扎实的技术能力和对中国音乐传统的深入理解。',
           '她的教育背景和演出经验为音乐会表演和音乐教育奠定了坚实基础。',
+        ],
+      },
+      {
+        order: 14,
+        category: 'project-operations-team',
+        slug: 'catherine-jiang',
+        href: '/members/catherine-jiang',
+        name: 'Catherine Jiang',
+        role: '对外关系主管兼社区参与及活动总监',
+        specialty: '对外合作 / 社区参与 / 活动策划与执行',
+        image: memberImages.catherine,
+        summary: '负责南澳国际音乐家协会的对外关系、社区参与及活动策划执行，以中英双语推动多元文化交流与青少年艺术参与。',
+        bio: [
+          'Catherine Jiang 负责领导南澳国际音乐家协会（SAIMA）的对外关系、社区参与及大型活动统筹。她致力于与本地社区及文化机构建立合作关系，并全面支持阿德莱德各类音乐会与社区项目的策划与落地。',
+          '依托流利的中英双语能力，Catherine 协助协会触达多元文化受众，为青少年创造作为表演者、志愿者及青年领袖参与艺术实践的宝贵机会。',
+          'Catherine 拥有幼儿教育研究生证书（Graduate Certificate in Early Childhood Education），目前正在攻读教学硕士（Master of Teaching）学位。',
         ],
       },
     ],

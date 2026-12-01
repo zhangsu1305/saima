@@ -16,6 +16,7 @@ function About() {
   const founder = members[0]
   const executiveCommittee = members.filter((member) => member.category === 'executive-committee')
   const memberMusicians = members.filter((member) => member.category === 'member-musician')
+  const projectOperationsTeam = members.filter((member) => member.category === 'project-operations-team')
   const org = content.organizationSections
 
   const sectionAnchors = [
@@ -97,13 +98,27 @@ function About() {
         <MemberGrid members={memberMusicians} viewProfileLabel={membersContent.labels.viewProfile} />
       </section>
 
-      <EmptyOrgSection
-        id={org.projectOperationsTeam.id}
-        eyebrow={org.eyebrow}
-        title={org.projectOperationsTeam.title}
-        description={org.projectOperationsTeam.description}
-        status={org.toBeAnnounced}
-      />
+      {projectOperationsTeam.length > 0 ? (
+        <section className="public-section gallery-strip" id={org.projectOperationsTeam.id}>
+          <div className="section-heading">
+            <span className="eyebrow">{org.eyebrow}</span>
+            <h2>{org.projectOperationsTeam.title}</h2>
+            <p>{org.projectOperationsTeam.description}</p>
+          </div>
+          <MemberGrid
+            members={projectOperationsTeam}
+            viewProfileLabel={membersContent.labels.viewProfile}
+          />
+        </section>
+      ) : (
+        <EmptyOrgSection
+          id={org.projectOperationsTeam.id}
+          eyebrow={org.eyebrow}
+          title={org.projectOperationsTeam.title}
+          description={org.projectOperationsTeam.description}
+          status={org.toBeAnnounced}
+        />
+      )}
 
       <section className="public-section cta-row">
         <h2>{content.cta.title}</h2>

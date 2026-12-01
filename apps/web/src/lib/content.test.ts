@@ -269,8 +269,8 @@ describe('public site content', () => {
   })
 
   it('keeps member profiles connected to local images and personal pages', () => {
-    expect(memberContent.en.members).toHaveLength(13)
-    expect(memberContent.zh.members).toHaveLength(13)
+    expect(memberContent.en.members).toHaveLength(14)
+    expect(memberContent.zh.members).toHaveLength(14)
 
     for (const language of ['en', 'zh'] as const) {
       for (const member of memberContent[language].members) {
@@ -303,9 +303,10 @@ describe('public site content', () => {
       'yishan-teresa-chen',
       'bowen-huang',
       'harper-ou',
+      'catherine-jiang',
     ])
     expect([...memberContent.en.members].sort((left, right) => left.order - right.order).map((member) => member.order)).toEqual([
-      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13,
+      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
     ])
     expect(aboutContent.en.sections[2]?.title).toBe('Our Artists, Educators and Community Members')
     expect(JSON.stringify(aboutContent.en)).not.toContain('Meet the people behind the music')
@@ -473,6 +474,9 @@ describe('public site content', () => {
       const musicians = [...memberContent[language].members]
         .filter((member) => member.category === 'member-musician')
         .sort((left, right) => left.order - right.order)
+      const projectOps = memberContent[language].members.filter(
+        (member) => member.category === 'project-operations-team',
+      )
 
       expect(exec.map((member) => member.slug)).toEqual([
         'elsa-yiyin-tian',
@@ -491,6 +495,7 @@ describe('public site content', () => {
         'bowen-huang',
         'harper-ou',
       ])
+      expect(projectOps.map((member) => member.slug)).toEqual(['catherine-jiang'])
     }
   })
 })
