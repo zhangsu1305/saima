@@ -54,6 +54,8 @@ const memberImages = {
   xiaoke: '/images/saima/members/Xiaoke.jpg',
   catherine: '/images/saima/members/Catherine.jpg',
   kate: '/images/saima/members/Kate.jpg',
+  allbe: '/images/saima/members/Allbe.jpg',
+  jennifer: '/images/saima/members/Jennifer.jpg',
 } as const
 
 export const memberContent: Localized<MemberContent> = {
@@ -140,7 +142,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 7,
+        order: 8,
         category: 'member-musician',
         slug: 'suraj-landge',
         href: '/members/suraj-landge',
@@ -159,7 +161,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 8,
+        order: 9,
         category: 'member-musician',
         slug: 'alexandra-shepherd',
         href: '/members/alexandra-shepherd',
@@ -216,6 +218,22 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 6,
+        category: 'executive-committee',
+        slug: 'allbe-yuan',
+        href: '/members/allbe-yuan',
+        name: 'Allbe Yuan',
+        role: 'Treasurer',
+        specialty: 'Financial governance / Accounting / Budgeting & reporting (CPA)',
+        image: memberImages.allbe,
+        summary:
+          'Serves as Treasurer of SAIMA, bringing over 10 years of South Australian State Government accounting experience and CPA expertise.',
+        bio: [
+          'Allbe Yuan serves as Treasurer of the South Australia International Musician Association (SAIMA), overseeing the association’s financial management, budgeting and financial reporting. Drawing on over 10 years of accounting experience within the South Australian State Government, she brings strong financial expertise, professional integrity and a commitment to good financial governance to the organisation.',
+          'As a Certified Practising Accountant (CPA), she contributes her professional knowledge on a voluntary basis, supporting SAIMA’s sustainability and its mission to promote music, cultural exchange and community engagement across South Australia.',
+        ],
+      },
+      {
+        order: 7,
         category: 'member-musician',
         slug: 'yueqi-queenie-li',
         href: '/members/yueqi-queenie-li',
@@ -237,7 +255,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 9,
+        order: 10,
         category: 'member-musician',
         slug: 'baoshan-wu',
         href: '/members/baoshan-wu',
@@ -258,7 +276,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 10,
+        order: 11,
         category: 'member-musician',
         slug: 'xiaoke-yang',
         href: '/members/xiaoke-yang',
@@ -277,7 +295,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 11,
+        order: 12,
         category: 'member-musician',
         slug: 'yishan-teresa-chen',
         href: '/members/yishan-teresa-chen',
@@ -296,7 +314,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 12,
+        order: 13,
         category: 'member-musician',
         slug: 'bowen-huang',
         href: '/members/bowen-huang',
@@ -316,7 +334,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 13,
+        order: 14,
         category: 'member-musician',
         slug: 'harper-ou',
         href: '/members/harper-ou',
@@ -336,7 +354,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 14,
+        order: 15,
         category: 'member-musician',
         slug: 'kate-wang',
         href: '/members/kate-wang',
@@ -354,7 +372,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 15,
+        order: 16,
         category: 'project-operations-team',
         slug: 'catherine-jiang',
         href: '/members/catherine-jiang',
@@ -368,6 +386,22 @@ export const memberContent: Localized<MemberContent> = {
           'Catherine Jiang leads SAIMA’s external relations, community engagement and events. She develops partnerships with community and cultural organisations and supports the planning and delivery of concerts and community programs across Adelaide.',
           'Working in both English and Mandarin, Catherine helps SAIMA reach diverse audiences and create opportunities for young people to participate in the arts as performers, volunteers and leaders.',
           'Catherine holds a Graduate Certificate in Early Childhood Education and is currently completing a Master of Teaching.',
+        ],
+      },
+      {
+        order: 17,
+        category: 'project-operations-team',
+        slug: 'jennifer-chen',
+        href: '/members/jennifer-chen',
+        name: 'Jennifer Chen',
+        role: 'Head of Operations and Social Media',
+        specialty: 'Operations / Social media / Community storytelling & engagement',
+        image: memberImages.jennifer,
+        summary:
+          'Leads operations and social media at SAIMA, connecting concerts, young performers, and families across Adelaide.',
+        bio: [
+          'Jennifer Chen leads operations and social media at the South Australia International Musicians Association (SAIMA), helping bring concerts and community initiatives to life. She shares the stories of young performers and volunteers and uses SAIMA’s social channels to connect with families and the wider Adelaide community.',
+          'With a Bachelor of Media from the University of Adelaide and experience in corporate banking and higher education, Jennifer brings a background in team leadership, service delivery and stakeholder engagement to her role. Fluent in English, Mandarin and Cantonese, she is passionate about celebrating cultural diversity through music, helping young people grow as performers and community contributors, and sharing a love of the arts across generations.',
         ],
       },
     ],
@@ -451,7 +485,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 7,
+        order: 8,
         category: 'member-musician',
         slug: 'suraj-landge',
         href: '/members/suraj-landge',
@@ -469,7 +503,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 8,
+        order: 9,
         category: 'member-musician',
         slug: 'alexandra-shepherd',
         href: '/members/alexandra-shepherd',
@@ -523,6 +557,21 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 6,
+        category: 'executive-committee',
+        slug: 'allbe-yuan',
+        href: '/members/allbe-yuan',
+        name: 'Allbe Yuan',
+        role: '财务主管（Treasurer）',
+        specialty: '财务治理 / 会计审计 / 预算与财务报告（CPA）',
+        image: memberImages.allbe,
+        summary: '担任南澳国际音乐家协会（SAIMA）财务主管，拥有逾十年南澳州政府会计经验及澳洲注册会计师（CPA）资质。',
+        bio: [
+          'Allbe Yuan 担任南澳国际音乐家协会（SAIMA）财务主管，全面负责协会的财务管理、预算编制及财务报告工作。凭借在南澳大利亚州政府超过 10 年的会计专业经验，她为协会带来了严谨的财务专业能力、职业操守以及对良好财务治理的坚定承诺。',
+          '作为澳洲注册会计师（CPA），她以志愿服务形式贡献自己的专业知识，支持 SAIMA 的可持续发展，以及协会在南澳推动音乐艺术、文化交流与社区参与的使命。',
+        ],
+      },
+      {
+        order: 7,
         category: 'member-musician',
         slug: 'yueqi-queenie-li',
         href: '/members/yueqi-queenie-li',
@@ -543,7 +592,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 9,
+        order: 10,
         category: 'member-musician',
         slug: 'baoshan-wu',
         href: '/members/baoshan-wu',
@@ -563,7 +612,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 10,
+        order: 11,
         category: 'member-musician',
         slug: 'xiaoke-yang',
         href: '/members/xiaoke-yang',
@@ -581,7 +630,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 11,
+        order: 12,
         category: 'member-musician',
         slug: 'yishan-teresa-chen',
         href: '/members/yishan-teresa-chen',
@@ -599,7 +648,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 12,
+        order: 13,
         category: 'member-musician',
         slug: 'bowen-huang',
         href: '/members/bowen-huang',
@@ -618,7 +667,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 13,
+        order: 14,
         category: 'member-musician',
         slug: 'harper-ou',
         href: '/members/harper-ou',
@@ -637,7 +686,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 14,
+        order: 15,
         category: 'member-musician',
         slug: 'kate-wang',
         href: '/members/kate-wang',
@@ -654,7 +703,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 15,
+        order: 16,
         category: 'project-operations-team',
         slug: 'catherine-jiang',
         href: '/members/catherine-jiang',
@@ -667,6 +716,21 @@ export const memberContent: Localized<MemberContent> = {
           'Catherine Jiang 负责领导南澳国际音乐家协会（SAIMA）的对外关系、社区参与及大型活动统筹。她致力于与本地社区及文化机构建立合作关系，并全面支持阿德莱德各类音乐会与社区项目的策划与落地。',
           '依托流利的中英双语能力，Catherine 协助协会触达多元文化受众，为青少年创造作为表演者、志愿者及青年领袖参与艺术实践的宝贵机会。',
           'Catherine 拥有幼儿教育研究生证书（Graduate Certificate in Early Childhood Education），目前正在攻读教学硕士（Master of Teaching）学位。',
+        ],
+      },
+      {
+        order: 17,
+        category: 'project-operations-team',
+        slug: 'jennifer-chen',
+        href: '/members/jennifer-chen',
+        name: 'Jennifer Chen',
+        role: '运营与社交媒体主管（Head of Operations and Social Media）',
+        specialty: '运营管理 / 社交媒体 / 社区传播与受众拓展',
+        image: memberImages.jennifer,
+        summary: '负责南澳国际音乐家协会的日常运营与社交媒体传播，以英、普、粤三语连接音乐会、青少年演员与阿德莱德社区家庭。',
+        bio: [
+          'Jennifer Chen 负责领导南澳国际音乐家协会（SAIMA）的运营与社交媒体工作，协助将各类音乐会与社区文化项目落地呈献。她用心讲述年轻表演者与志愿者的成长故事，并通过 SAIMA 的社交平台与阿德莱德各地家庭及更广泛社区建立紧密联系。',
+          'Jennifer 毕业于阿德莱德大学（The University of Adelaide）媒体学士专业，并拥有企业银行与高等教育行业工作经验，为团队带来了出色的团队领导力、服务交付与利益相关方沟通能力。精通英语、普通话与粤语的她，热衷于通过音乐礼赞多元文化，助力青少年作为表演者和社区贡献者不断成长，并在不同世代之间分享对艺术的热爱。',
         ],
       },
     ],
