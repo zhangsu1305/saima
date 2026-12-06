@@ -56,6 +56,8 @@ const memberImages = {
   kate: '/images/saima/members/Kate.jpg',
   allbe: '/images/saima/members/Allbe.jpg',
   jennifer: '/images/saima/members/Jennifer.jpg',
+  truc: '/images/saima/members/Truc.jpg',
+  grayson: '/images/saima/members/Grayson.jpg',
 } as const
 
 export const memberContent: Localized<MemberContent> = {
@@ -373,6 +375,38 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 16,
+        category: 'member-musician',
+        slug: 'truc-nguyen',
+        href: '/members/truc-nguyen',
+        name: 'Truc Nguyen',
+        role: 'Pianist & Piano Educator',
+        specialty: 'Classical piano / Romantic & Impressionist repertoire / Collaborative piano',
+        image: memberImages.truc,
+        summary:
+          'A Vietnamese classical pianist and piano educator based in Adelaide, holding a Master of Music from the Elder Conservatorium of Music.',
+        bio: [
+          'Truc Nguyen is a Vietnamese classical pianist and piano educator based in Adelaide, South Australia. She earned her Bachelor’s degree in Piano Performance with High Distinction from the Ho Chi Minh City Conservatory of Music and has recently completed her Master of Music in Performance and Pedagogy at the Elder Conservatorium of Music. Her distinctions include the Kumho Asiana Scholarship, the Nguyen Thien Dao Scholarship (2023), and the Maude Puddy Prize for Piano (2026).',
+          'With a particular affinity for Romantic, Impressionist and contemporary repertoire, her artistic practice explores the relationship between sound, colour, physical gesture and musical imagination. Alongside her solo performances, Truc is an experienced collaborative pianist and dedicated educator with seven years of teaching experience.',
+        ],
+      },
+      {
+        order: 17,
+        category: 'member-musician',
+        slug: 'grayson-rotumah',
+        href: '/members/grayson-rotumah',
+        name: 'Grayson Rotumah',
+        role: 'Bundjalung Musician, Composer, Educator & Researcher',
+        specialty: 'Indigenous music / Language revitalisation / Culturally grounded composition',
+        image: memberImages.grayson,
+        summary:
+          'A Bundjalung musician, composer, educator, researcher, and Co-Director of the Centre for Aboriginal Studies in Music (CASM) at the University of Adelaide.',
+        bio: [
+          'Grayson Rotumah is a Bundjalung musician, composer, educator, researcher, and Co-Director of the Centre for Aboriginal Studies in Music (CASM) at the University of Adelaide. His work centres Indigenous music, language revitalisation, songwriting and culturally grounded composition.',
+          'He is Artistic Director of the Kaurna Song Book and leads the Indigenous Health Songbook, bringing together artists, communities and researchers from across Australia. As a PhD candidate, his research explores Bundjalung culture, language and contemporary composition. Grayson has collaborated with leading orchestras and artists, sharing Indigenous stories through performance, education and intercultural creative practice on national and international stages and platforms.',
+        ],
+      },
+      {
+        order: 18,
         category: 'project-operations-team',
         slug: 'catherine-jiang',
         href: '/members/catherine-jiang',
@@ -389,7 +423,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 17,
+        order: 19,
         category: 'project-operations-team',
         slug: 'jennifer-chen',
         href: '/members/jennifer-chen',
@@ -704,6 +738,36 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 16,
+        category: 'member-musician',
+        slug: 'truc-nguyen',
+        href: '/members/truc-nguyen',
+        name: 'Truc Nguyen',
+        role: '钢琴家及钢琴教育工作者',
+        specialty: '古典钢琴 / 浪漫派与印象派曲目 / 合作钢琴',
+        image: memberImages.truc,
+        summary: '现居阿德莱德的越南裔古典钢琴家与钢琴教育工作者，拥有阿德莱德大学埃尔德音乐学院表演与教学法硕士学位。',
+        bio: [
+          'Truc Nguyen 是一位现居南澳阿德莱德的越南裔古典钢琴家及钢琴教育工作者。她以优异成绩（High Distinction）毕业于胡志明市音乐学院钢琴表演专业，并于近期在阿德莱德大学埃尔德音乐学院（Elder Conservatorium of Music）完成音乐表演与教学法硕士学位。她曾荣获锦湖韩亚奖学金（Kumho Asiana Scholarship）、阮天道奖学金（Nguyen Thien Dao Scholarship, 2023）及 Maude Puddy 钢琴奖（2026）。',
+          '她尤为钟情于浪漫派、印象派及当代钢琴作品，其艺术实践深入探索声音、音色、肢体律动与音乐想象力之间的联结。除独奏演出外，Truc 亦是一位经验丰富的合作钢琴家，并拥有七年深耕一线的钢琴教学经验。',
+        ],
+      },
+      {
+        order: 17,
+        category: 'member-musician',
+        slug: 'grayson-rotumah',
+        href: '/members/grayson-rotumah',
+        name: 'Grayson Rotumah',
+        role: 'Bundjalung 音乐家、作曲家、教育家及研究者',
+        specialty: '原住民音乐 / 语言复兴 / 植根文化的当代作曲',
+        image: memberImages.grayson,
+        summary: 'Bundjalung 音乐家、作曲家、教育家与研究者，担任阿德莱德大学原住民音乐研究中心（CASM）联合主任。',
+        bio: [
+          'Grayson Rotumah 是一位 Bundjalung 音乐家、作曲家、教育工作者与研究者，现任阿德莱德大学原住民音乐研究中心（CASM）联合主任。他的创作与研究聚焦于原住民音乐、语言复兴、歌曲创作及植根文化传统的作曲实践。',
+          '他担任《Kaurna Song Book》艺术总监，并主导《Indigenous Health Songbook》项目，凝聚来自全澳各地的艺术家、社区与研究者。作为博士候选人，他的研究致力于探索 Bundjalung 文化、语言与当代音乐创作的交汇。Grayson 曾与多家知名交响乐团及艺术家合作，在澳大利亚及国际舞台上通过演出、教育与跨文化艺术实践分享原住民故事。',
+        ],
+      },
+      {
+        order: 18,
         category: 'project-operations-team',
         slug: 'catherine-jiang',
         href: '/members/catherine-jiang',
@@ -719,7 +783,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 17,
+        order: 19,
         category: 'project-operations-team',
         slug: 'jennifer-chen',
         href: '/members/jennifer-chen',

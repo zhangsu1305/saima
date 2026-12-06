@@ -269,8 +269,8 @@ describe('public site content', () => {
   })
 
   it('keeps member profiles connected to local images and personal pages', () => {
-    expect(memberContent.en.members).toHaveLength(17)
-    expect(memberContent.zh.members).toHaveLength(17)
+    expect(memberContent.en.members).toHaveLength(19)
+    expect(memberContent.zh.members).toHaveLength(19)
 
     for (const language of ['en', 'zh'] as const) {
       for (const member of memberContent[language].members) {
@@ -305,11 +305,13 @@ describe('public site content', () => {
       'bowen-huang',
       'harper-ou',
       'kate-wang',
+      'truc-nguyen',
+      'grayson-rotumah',
       'catherine-jiang',
       'jennifer-chen',
     ])
     expect([...memberContent.en.members].sort((left, right) => left.order - right.order).map((member) => member.order)).toEqual([
-      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
+      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
     ])
     expect(aboutContent.en.sections[2]?.title).toBe('Our Artists, Educators and Community Members')
     expect(JSON.stringify(aboutContent.en)).not.toContain('Meet the people behind the music')
@@ -499,6 +501,8 @@ describe('public site content', () => {
         'bowen-huang',
         'harper-ou',
         'kate-wang',
+        'truc-nguyen',
+        'grayson-rotumah',
       ])
       expect(projectOps.map((member) => member.slug)).toEqual([
         'catherine-jiang',
