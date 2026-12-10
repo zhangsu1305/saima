@@ -15,6 +15,7 @@ function About() {
   const members = [...membersContent.members].sort((left, right) => left.order - right.order)
   const founder = members[0]
   const executiveCommittee = members.filter((member) => member.category === 'executive-committee')
+  const advisoryPanel = members.filter((member) => member.category === 'advisory-panel')
   const memberMusicians = members.filter((member) => member.category === 'member-musician')
   const projectOperationsTeam = members.filter((member) => member.category === 'project-operations-team')
   const org = content.organizationSections
@@ -72,53 +73,45 @@ function About() {
         </div>
       </nav>
 
-      <section className="public-section gallery-strip" id={org.executiveCommittee.id}>
-        <div className="section-heading">
-          <span className="eyebrow">{org.eyebrow}</span>
-          <h2>{org.executiveCommittee.title}</h2>
-          <p>{org.executiveCommittee.description}</p>
-        </div>
-        <MemberGrid members={executiveCommittee} viewProfileLabel={membersContent.labels.viewProfile} />
-      </section>
+      <OrgMemberSection
+        id={org.executiveCommittee.id}
+        eyebrow={org.eyebrow}
+        title={org.executiveCommittee.title}
+        description={org.executiveCommittee.description}
+        members={executiveCommittee}
+        viewProfileLabel={membersContent.labels.viewProfile}
+        emptyStatus={org.toBeAnnounced}
+      />
 
-      <EmptyOrgSection
+      <OrgMemberSection
         id={org.advisoryPanel.id}
         eyebrow={org.eyebrow}
         title={org.advisoryPanel.title}
         description={org.advisoryPanel.description}
-        status={org.toBeAnnounced}
+        members={advisoryPanel}
+        viewProfileLabel={membersContent.labels.viewProfile}
+        emptyStatus={org.toBeAnnounced}
       />
 
-      <section className="public-section gallery-strip" id={org.memberMusicians.id}>
-        <div className="section-heading">
-          <span className="eyebrow">{org.eyebrow}</span>
-          <h2>{org.memberMusicians.title}</h2>
-          <p>{org.memberMusicians.description}</p>
-        </div>
-        <MemberGrid members={memberMusicians} viewProfileLabel={membersContent.labels.viewProfile} />
-      </section>
+      <OrgMemberSection
+        id={org.memberMusicians.id}
+        eyebrow={org.eyebrow}
+        title={org.memberMusicians.title}
+        description={org.memberMusicians.description}
+        members={memberMusicians}
+        viewProfileLabel={membersContent.labels.viewProfile}
+        emptyStatus={org.toBeAnnounced}
+      />
 
-      {projectOperationsTeam.length > 0 ? (
-        <section className="public-section gallery-strip" id={org.projectOperationsTeam.id}>
-          <div className="section-heading">
-            <span className="eyebrow">{org.eyebrow}</span>
-            <h2>{org.projectOperationsTeam.title}</h2>
-            <p>{org.projectOperationsTeam.description}</p>
-          </div>
-          <MemberGrid
-            members={projectOperationsTeam}
-            viewProfileLabel={membersContent.labels.viewProfile}
-          />
-        </section>
-      ) : (
-        <EmptyOrgSection
-          id={org.projectOperationsTeam.id}
-          eyebrow={org.eyebrow}
-          title={org.projectOperationsTeam.title}
-          description={org.projectOperationsTeam.description}
-          status={org.toBeAnnounced}
-        />
-      )}
+      <OrgMemberSection
+        id={org.projectOperationsTeam.id}
+        eyebrow={org.eyebrow}
+        title={org.projectOperationsTeam.title}
+        description={org.projectOperationsTeam.description}
+        members={projectOperationsTeam}
+        viewProfileLabel={membersContent.labels.viewProfile}
+        emptyStatus={org.toBeAnnounced}
+      />
 
       <section className="public-section cta-row">
         <h2>{content.cta.title}</h2>
@@ -134,6 +127,51 @@ function About() {
         </div>
       </section>
     </main>
+  )
+}
+
+function OrgMemberSection({
+  id,
+  eyebrow,
+  title,
+  description,
+  members,
+  viewProfileLabel,
+  emptyStatus,
+}: {
+  id: string
+  eyebrow: string
+  title: string
+  description: string
+  members: MemberProfile[]
+  viewProfileLabel: string
+  emptyStatus: string
+}) {
+  if (members.length === 0) {
+    return (
+      <section className="public-section about-org-empty-section" id={id}>
+        <div className="section-heading">
+          <span className="eyebrow">{eyebrow}</span>
+          <h2>{title}</h2>
+          <p>{description}</p>
+        </div>
+        <div className="about-org-placeholder">
+          <Users size={20} aria-hidden="true" />
+          <span>{emptyStatus}</span>
+        </div>
+      </section>
+    )
+  }
+
+  return (
+    <section className="public-section gallery-strip" id={id}>
+      <div className="section-heading">
+        <span className="eyebrow">{eyebrow}</span>
+        <h2>{title}</h2>
+        <p>{description}</p>
+      </div>
+      <MemberGrid members={members} viewProfileLabel={viewProfileLabel} />
+    </section>
   )
 }
 
@@ -160,33 +198,5 @@ function MemberGrid({
         </article>
       ))}
     </div>
-  )
-}
-
-function EmptyOrgSection({
-  id,
-  eyebrow,
-  title,
-  description,
-  status,
-}: {
-  id: string
-  eyebrow: string
-  title: string
-  description: string
-  status: string
-}) {
-  return (
-    <section className="public-section about-org-empty-section" id={id}>
-      <div className="section-heading">
-        <span className="eyebrow">{eyebrow}</span>
-        <h2>{title}</h2>
-        <p>{description}</p>
-      </div>
-      <div className="about-org-placeholder">
-        <Users size={20} aria-hidden="true" />
-        <span>{status}</span>
-      </div>
-    </section>
   )
 }

@@ -296,18 +296,18 @@ describe('public site content', () => {
       'tina-zhao',
       'yifei-chong',
       'allbe-yuan',
+      'grayson-rotumah',
       'yueqi-queenie-li',
       'suraj-landge',
       'alexandra-shepherd',
       'baoshan-wu',
+      'paulo-santos',
       'xiaoke-yang',
       'yishan-teresa-chen',
       'bowen-huang',
       'harper-ou',
       'kate-wang',
       'truc-nguyen',
-      'grayson-rotumah',
-      'paulo-santos',
       'catherine-jiang',
       'jennifer-chen',
     ])
@@ -477,6 +477,9 @@ describe('public site content', () => {
       const exec = memberContent[language].members.filter(
         (member) => member.category === 'executive-committee',
       )
+      const advisory = memberContent[language].members.filter(
+        (member) => member.category === 'advisory-panel',
+      )
       const musicians = [...memberContent[language].members]
         .filter((member) => member.category === 'member-musician')
         .sort((left, right) => left.order - right.order)
@@ -492,19 +495,19 @@ describe('public site content', () => {
         'yifei-chong',
         'allbe-yuan',
       ])
+      expect(advisory.map((member) => member.slug)).toEqual(['grayson-rotumah'])
       expect(musicians.map((member) => member.slug)).toEqual([
         'yueqi-queenie-li',
         'suraj-landge',
         'alexandra-shepherd',
         'baoshan-wu',
+        'paulo-santos',
         'xiaoke-yang',
         'yishan-teresa-chen',
         'bowen-huang',
         'harper-ou',
         'kate-wang',
         'truc-nguyen',
-        'grayson-rotumah',
-        'paulo-santos',
       ])
       expect(projectOps.map((member) => member.slug)).toEqual([
         'catherine-jiang',
