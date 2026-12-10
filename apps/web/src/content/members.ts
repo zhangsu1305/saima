@@ -58,6 +58,7 @@ const memberImages = {
   jennifer: '/images/saima/members/Jennifer.jpg',
   truc: '/images/saima/members/Truc.jpg',
   grayson: '/images/saima/members/Grayson.jpg',
+  paulo: '/images/saima/members/Paulo.jpg',
 } as const
 
 export const memberContent: Localized<MemberContent> = {
@@ -407,6 +408,22 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 18,
+        category: 'member-musician',
+        slug: 'paulo-santos',
+        href: '/members/paulo-santos',
+        name: 'Paulo Santos',
+        role: 'Violinist, Double Bassist & Music Educator',
+        specialty: 'Classical & jazz violin / Double bass / Contemporary & ensemble music',
+        image: memberImages.paulo,
+        summary:
+          'A Brazilian violinist, double bassist and music educator based in Adelaide, whose work spans classical, contemporary and jazz performance.',
+        bio: [
+          'Paulo is a Brazilian violinist, double bassist and music educator based in Adelaide, South Australia. His work spans classical, contemporary and jazz performance. He works as a freelance musician and teacher and manages Eva Slongo’s Jazz Violin Academy. He has played double bass with the Adelaide Summer Orchestra since 2022 and led its bass section in 2024.',
+          'Paulo trained in classical violin at the Villa Lobos Conservatory with Cecilia Guida, a former student of Max Rostal, and taught himself jazz double bass. In London, he played in the first violin section of the Imperial College Symphony Orchestra, performed with the Stark Ensemble and served as founding president of the Imperial College Contemporary Music Society. In São Paulo, he was a founding member and double bassist of the Jazz Tare Quartet, performing with the group from 2005 to 2015.',
+        ],
+      },
+      {
+        order: 19,
         category: 'project-operations-team',
         slug: 'catherine-jiang',
         href: '/members/catherine-jiang',
@@ -423,7 +440,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 19,
+        order: 20,
         category: 'project-operations-team',
         slug: 'jennifer-chen',
         href: '/members/jennifer-chen',
@@ -768,6 +785,21 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 18,
+        category: 'member-musician',
+        slug: 'paulo-santos',
+        href: '/members/paulo-santos',
+        name: 'Paulo Santos',
+        role: '小提琴演奏家、低音提琴演奏家及音乐教育工作者',
+        specialty: '古典与爵士小提琴 / 低音提琴 / 当代与室内乐演奏',
+        image: memberImages.paulo,
+        summary: '现居南澳阿德莱德的巴西裔小提琴演奏家、低音提琴演奏家与音乐教育工作者，艺术实践横跨古典、当代与爵士音乐。',
+        bio: [
+          'Paulo Santos 是一位现居南澳阿德莱德的巴西裔小提琴演奏家、低音提琴演奏家及音乐教育工作者，艺术实践涵盖古典、当代及爵士音乐演奏。他活跃于自由职业演奏与音乐教学领域，并担任 Eva Slongo 爵士小提琴学院（Eva Slongo’s Jazz Violin Academy）管理负责人。自 2022 年起，他担任阿德莱德夏季交响乐团（Adelaide Summer Orchestra）低音提琴演奏员，并于 2024 年担任该乐团低音提琴声部首席。',
+          'Paulo 曾于 Villa Lobos 音乐学院师从 Max Rostal 的弟子 Cecilia Guida 学习古典小提琴，并自学爵士低音提琴。在伦敦期间，他曾担任帝国理工学院交响乐团（Imperial College Symphony Orchestra）第一小提琴声部演奏员、随 Stark Ensemble 演出，并担任帝国理工学院当代音乐协会创会主席。在圣保罗期间，他是 Jazz Tare Quartet 的创始成员及低音提琴手，并于 2005 年至 2015 年随团演出。',
+        ],
+      },
+      {
+        order: 19,
         category: 'project-operations-team',
         slug: 'catherine-jiang',
         href: '/members/catherine-jiang',
@@ -783,7 +815,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 19,
+        order: 20,
         category: 'project-operations-team',
         slug: 'jennifer-chen',
         href: '/members/jennifer-chen',
