@@ -100,7 +100,7 @@ function EventPage() {
           statusLabel={statusLabel}
           hasGallery={Boolean(event.galleryImages?.length)}
           hasVideos={Boolean(event.videos?.length)}
-          hasOverview={Boolean(event.paragraphs?.length || event.overviewSections?.length)}
+          hasArticle={Boolean(event.paragraphs?.length || event.overviewSections?.length)}
           hasPoster={Boolean(event.posterImage)}
           hasProgram={Boolean(event.programImage || event.programSchedule)}
           hasPerformers={Boolean(event.performers)}
@@ -168,6 +168,7 @@ function EventPage() {
         hasGallery={Boolean(event.galleryImages?.length)}
         hasVideos={Boolean(event.videos?.length)}
         hasOverview={Boolean(event.paragraphs?.length || event.overviewSections?.length || event.posterImage)}
+        language={language}
       />
 
       {isGalleryPrimary ? (
@@ -225,6 +226,7 @@ function EventHeader({
   hasGallery,
   hasVideos,
   hasOverview,
+  hasArticle,
   hasPoster,
   hasProgram,
   hasPerformers,
@@ -236,6 +238,7 @@ function EventHeader({
   hasGallery?: boolean
   hasVideos?: boolean
   hasOverview?: boolean
+  hasArticle?: boolean
   hasPoster?: boolean
   hasProgram?: boolean
   hasPerformers?: boolean
@@ -293,6 +296,13 @@ function EventHeader({
           </Button>
         )}
         {hasOverview && (
+          <Button asChild variant="outline">
+            <a href="#overview">
+              <Music size={16} /> {isZh ? '活动介绍' : 'Overview'}
+            </a>
+          </Button>
+        )}
+        {hasArticle && (
           <Button asChild variant="outline">
             <a href="#article">
               <FileText size={16} /> {isZh ? '回顾纪实' : 'Retrospective'}
