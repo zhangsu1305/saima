@@ -169,7 +169,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 11,
+        order: 12,
         category: 'member-musician',
         slug: 'alexandra-shepherd',
         href: '/members/alexandra-shepherd',
@@ -263,7 +263,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 12,
+        order: 11,
         category: 'member-musician',
         slug: 'baoshan-wu',
         href: '/members/baoshan-wu',
@@ -284,7 +284,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 14,
+        order: 13,
         category: 'member-musician',
         slug: 'xiaoke-yang',
         href: '/members/xiaoke-yang',
@@ -322,7 +322,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 16,
+        order: 17,
         category: 'member-musician',
         slug: 'bowen-huang',
         href: '/members/bowen-huang',
@@ -342,7 +342,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 17,
+        order: 18,
         category: 'member-musician',
         slug: 'harper-ou',
         href: '/members/harper-ou',
@@ -362,7 +362,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 18,
+        order: 19,
         category: 'member-musician',
         slug: 'kate-wang',
         href: '/members/kate-wang',
@@ -380,7 +380,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 19,
+        order: 16,
         category: 'member-musician',
         slug: 'truc-nguyen',
         href: '/members/truc-nguyen',
@@ -431,7 +431,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 13,
+        order: 14,
         category: 'member-musician',
         slug: 'paulo-santos',
         href: '/members/paulo-santos',
@@ -578,7 +578,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 11,
+        order: 12,
         category: 'member-musician',
         slug: 'alexandra-shepherd',
         href: '/members/alexandra-shepherd',
@@ -667,7 +667,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 12,
+        order: 11,
         category: 'member-musician',
         slug: 'baoshan-wu',
         href: '/members/baoshan-wu',
@@ -687,7 +687,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 14,
+        order: 13,
         category: 'member-musician',
         slug: 'xiaoke-yang',
         href: '/members/xiaoke-yang',
@@ -723,7 +723,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 16,
+        order: 17,
         category: 'member-musician',
         slug: 'bowen-huang',
         href: '/members/bowen-huang',
@@ -742,7 +742,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 17,
+        order: 18,
         category: 'member-musician',
         slug: 'harper-ou',
         href: '/members/harper-ou',
@@ -761,7 +761,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 18,
+        order: 19,
         category: 'member-musician',
         slug: 'kate-wang',
         href: '/members/kate-wang',
@@ -778,7 +778,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 19,
+        order: 16,
         category: 'member-musician',
         slug: 'truc-nguyen',
         href: '/members/truc-nguyen',
@@ -826,7 +826,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 13,
+        order: 14,
         category: 'member-musician',
         slug: 'paulo-santos',
         href: '/members/paulo-santos',
