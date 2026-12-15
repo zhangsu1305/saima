@@ -489,6 +489,80 @@ export const eventsContent: Localized<EventsContent> = {
     },
     events: [
       {
+        id: '20270123',
+        href: eventHref('20270123'),
+        startDate: '2027-01-23',
+        title: 'WHERE THE WATERS MEET',
+        subtitle: 'A Musical Journey Through Place, Memory and Encounter · Australia Day 2027 Special Program',
+        seoTitle: 'WHERE THE WATERS MEET | Australia Day 2027 Special Program | SAIMA',
+        seoDescription:
+          'Presented by SAIMA in collaboration with CASM and supported by the Australian Government through the National Australia Day Council. 23 & 26 January 2027 in Adelaide.',
+        date: '23 & 26 Jan 2027',
+        location: 'Adelaide, South Australia · Malvern Uniting Church',
+        leadQuote:
+          'Like rivers flowing from different landscapes, our cultures carry their own histories, memories, traditions and voices. Where they meet, new possibilities for connection and understanding emerge.',
+        paragraphs: [
+          'Presented by the South Australia International Musicians Association (SAIMA), Where the Waters Meet is a special two-part musical program supported by the Australian Government through the National Australia Day Council.',
+          'Bringing together First Nations artists, professional musicians, emerging young performers and diverse cultural communities, the program explores the power of music to connect people across cultures and generations.',
+          'Through shared musical experiences and artistic collaboration, we invite communities to listen, reflect, connect and discover both the richness of our differences and the experiences we share.',
+        ],
+        overviewSections: [
+          {
+            heading: 'Part I — Community Music Workshop (Saturday, 23 January 2027)',
+            paragraphs: [
+              'A participatory musical experience bringing people from diverse cultural backgrounds and generations together through music.',
+              'The workshop provides an inclusive space for community members to explore musical traditions, share cultural experiences and engage in collective music-making.',
+              'With an emphasis on participation, cultural exchange and mutual understanding, this event encourages meaningful connections between individuals, families and communities.',
+              'Further program details will be announced.',
+            ],
+          },
+          {
+            heading: 'Part II — A Cross-Cultural Concert (Tuesday, 26 January 2027, 2:00–4:00 pm)',
+            paragraphs: [
+              'Malvern Uniting Church, South Australia · Free Admission | Everyone Welcome',
+              'An afternoon of exceptional music, cultural encounters and artistic collaboration.',
+              'Presented in collaboration with the Centre for Aboriginal Studies in Music (CASM), the concert brings together First Nations musicians, musicians from the Adelaide Symphony Orchestra, accomplished artists from diverse cultural traditions, and talented young performers.',
+              'The program unfolds through four interconnected musical chapters:',
+            ],
+            callouts: [
+              'I. Place — Exploring Country, cultural identity, belonging and our relationships with the places we call home.',
+              'II. Memory — Discovering the histories, traditions and personal stories carried through music across cultures and generations.',
+              'III. Where the Waters Meet — Creating a space for musical dialogue, improvisation and cross-cultural collaboration, where distinctive artistic traditions meet and inspire one another.',
+              'IV. Finale — Chorus — Bringing voices and generations together through a shared musical experience.',
+            ],
+            closingParagraphs: [
+              'Through both traditional and contemporary musical expressions, the concert acknowledges the diverse histories and meanings associated with 26 January, offering a space for reflection, listening, respect and connection.',
+              'Featured artists and the full concert programme will be announced soon.',
+            ],
+            footer:
+              'Presented by South Australia International Musicians Association (SAIMA) · Concert Collaboration Partner: Centre for Aboriginal Studies in Music (CASM) · Supported by The Australian Government through the National Australia Day Council',
+          },
+        ],
+        details: [
+          { label: 'Program', value: 'Australia Day 2027 Special Program — Where the Waters Meet' },
+          { label: 'Part I — Workshop', value: 'Saturday, 23 January 2027' },
+          { label: 'Part II — Concert', value: 'Tuesday, 26 January 2027, 2:00–4:00 pm' },
+          { label: 'Venue', value: 'Malvern Uniting Church, South Australia' },
+          { label: 'Admission', value: 'Free Admission | Everyone Welcome' },
+          { label: 'Artistic Director', value: 'Yiyin Elsa Tian' },
+          { label: 'First Nations Music Consultant', value: 'Grayson Rotumah' },
+          { label: 'Presented by', value: 'South Australia International Musicians Association (SAIMA)' },
+          { label: 'Concert Collaboration Partner', value: 'Centre for Aboriginal Studies in Music (CASM)' },
+          {
+            label: 'Supported by',
+            value: 'The Australian Government through the National Australia Day Council',
+          },
+        ],
+        posterImage: {
+          label: 'Where the Waters Meet — Event Poster',
+          url: '/events/20270123/poster.jpg',
+        },
+        secondaryPosterImage: {
+          label: 'Where the Waters Meet — Concert Poster',
+          url: '/events/20270123/poster-2.png',
+        },
+      },
+      {
         id: '20261016',
         href: eventHref('20261016'),
         startDate: '2026-10-16',
@@ -777,6 +851,77 @@ export const eventsContent: Localized<EventsContent> = {
       openResource: '打开资料',
     },
     events: [
+      {
+        id: '20270123',
+        href: eventHref('20270123'),
+        startDate: '2027-01-23',
+        title: 'WHERE THE WATERS MEET｜水汇之处',
+        subtitle: '关于土地、记忆与相遇的音乐旅程 · 2027 澳大利亚日特别文化项目',
+        seoTitle: 'WHERE THE WATERS MEET | 2027 澳大利亚日特别文化项目 | SAIMA',
+        seoDescription:
+          '由南澳国际音乐家协会（SAIMA）主办、与阿德莱德大学原住民音乐研究中心（CASM）联合呈献，并获澳大利亚政府通过 National Australia Day Council 资助支持。2027年1月23日与26日于阿德莱德举办。',
+        date: '2027年1月23日 & 26日',
+        location: '南澳大利亚阿德莱德 · Malvern Uniting Church',
+        leadQuote:
+          '如同奔流自不同大地的江河，每一种文化都承载着各自的历史、记忆、传统与声音。当江河汇流，理解与联结的新可能便由此生发。',
+        paragraphs: [
+          '由南澳国际音乐家协会（SAIMA）主办，《Where the Waters Meet》是一项由澳大利亚政府通过国家澳大利亚日委员会（National Australia Day Council）资助支持的双阶段特别音乐文化项目。',
+          '项目汇聚第一民族（First Nations）艺术家、专业音乐家、优秀青少年表演者及多元文化社区，共同探索音乐跨越文化与世代连接人心的力量。',
+          '通过共享的音乐体验与艺术合作，我们邀请社区各界共同聆听、反思、联结，在领略文化差异之美的同时，发现人类彼此相通的共同情感与生命记忆。',
+        ],
+        overviewSections: [
+          {
+            heading: '第一部分 —— 社区音乐工作坊（2027年1月23日 星期六）',
+            paragraphs: [
+              '一场面向大众的参与式音乐体验，以音乐为桥梁凝聚不同文化背景与不同世代的社区成员。',
+              '工作坊为社区大众提供开放包容的交流空间，共同探索多元音乐传统、分享文化故事并参与集体音乐共创。',
+              '活动注重参与感、文化交流与相互理解，鼓励个人、家庭与社区之间建立真诚而持久的联结。',
+              '具体工作坊日程与细节将于近期公布。',
+            ],
+          },
+          {
+            heading: '第二部分 —— 跨文化音乐会（2027年1月26日 星期二 14:00–16:00）',
+            paragraphs: [
+              '地点：Malvern Uniting Church, South Australia · 免费入场 | 欢迎各界光临',
+              '一个融汇卓越音乐艺术、跨文化对话与合作共创的午后音乐盛会。',
+              '本场音乐会由 SAIMA 与阿德莱德大学原住民音乐研究中心（CASM）联合呈献，汇聚第一民族音乐家、阿德莱德交响乐团（Adelaide Symphony Orchestra）演奏家、来自不同文化传统的杰出艺术家以及才华横溢的青少年表演者。',
+              '音乐会节目由四个相互呼应的音乐篇章展开：',
+            ],
+            callouts: [
+              'I. 土地（Place）—— 探索土地（Country）、文化身份、归属感，以及我们与称之为“家”的土地之间的深层联结。',
+              'II. 记忆（Memory）—— 聆听跨越文化与世代、借由音乐代代相传的历史回响、文化传统与个体故事。',
+              'III. 水汇之处（Where the Waters Meet）—— 为音乐对话、即兴交流与跨文化共创搭建舞台，让独具特色的艺术传统相遇相融、彼此启发。',
+              'IV. 终章：合唱（Finale — Chorus）—— 在共同的音乐体验中凝聚不同世代与声音，唱响团结与希望。',
+            ],
+            closingParagraphs: [
+              '通过传统与当代并重的音乐表达，音乐会尊重并回应 1 月 26 日所承载的多元历史与深层意义，为公众提供一个反思、聆听、尊重与联结的公共空间。',
+              '特邀艺术家阵容及完整曲目单将于近期公布。',
+            ],
+            footer:
+              '主办：南澳国际音乐家协会（SAIMA） · 音乐会合作伙伴：阿德莱德大学原住民音乐研究中心（CASM） · 支持单位：澳大利亚政府（通过 National Australia Day Council）',
+          },
+        ],
+        details: [
+          { label: '项目名称', value: '2027 澳大利亚日特别文化项目 —— Where the Waters Meet' },
+          { label: '第一部分（工作坊）', value: '2027年1月23日（星期六）' },
+          { label: '第二部分（音乐会）', value: '2027年1月26日（星期二）14:00–16:00' },
+          { label: '场地', value: 'Malvern Uniting Church, South Australia' },
+          { label: '入场方式', value: '免费入场（Free Admission）| 欢迎所有人参与' },
+          { label: '艺术总监', value: '田依因（Yiyin Elsa Tian）' },
+          { label: '第一民族音乐顾问', value: 'Grayson Rotumah' },
+          { label: '主办单位', value: '南澳国际音乐家协会（SAIMA）' },
+          { label: '音乐会合作伙伴', value: '阿德莱德大学原住民音乐研究中心（CASM）' },
+          { label: '支持单位', value: '澳大利亚政府（通过 National Australia Day Council）' },
+        ],
+        posterImage: {
+          label: 'Where the Waters Meet — 活动海报',
+          url: '/events/20270123/poster.jpg',
+        },
+        secondaryPosterImage: {
+          label: 'Where the Waters Meet — 音乐会海报',
+          url: '/events/20270123/poster-2.png',
+        },
+      },
       {
         id: '20261016',
         href: eventHref('20261016'),

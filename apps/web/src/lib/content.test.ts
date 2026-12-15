@@ -22,6 +22,7 @@ const implementedPublicRoutes = new Set([
   '/events/20250413',
   '/events/20261016',
   '/events/20261024',
+  '/events/20270123',
   '/events-details',
   '/youth',
   '/youth-details',
@@ -129,7 +130,7 @@ describe('public site content', () => {
     expect(homeContent.en.hero.title).toContain('South Australian International Musicians Association')
     expect(homeContent.zh.hero.title).toBe('南澳国际音乐协会')
     expect(aboutContent.en.sections[0]?.title).toBe('Founder & Artistic Director')
-    expect(eventsContent.en.events[0]?.title).toBe('Harmony of Hope – Every Child Has a Dream')
+    expect(eventsContent.en.events[0]?.title).toBe('WHERE THE WATERS MEET')
     expect(eventsContent.zh.events.find((e) => e.id === '20240930')?.title).toContain('中国印象')
     expect(membershipContent.en.expression.title).toContain('Expression of Interest')
     expect(contactContent.zh.partner.title).toBe('为什么与我们合作')
@@ -137,12 +138,14 @@ describe('public site content', () => {
 
   it('keeps public events matching configured event articles', () => {
     expect(eventsContent.en.events.map((event) => event.id)).toEqual([
+      '20270123',
       '20261016',
       '20261024',
       '20250413',
       '20240930',
     ])
     expect(eventsContent.zh.events.map((event) => event.id)).toEqual([
+      '20270123',
       '20261016',
       '20261024',
       '20250413',
@@ -240,6 +243,7 @@ describe('public site content', () => {
     expect(getEventsByStatus('en', beforeCharityConcert).upcoming.map((event) => event.id)).toEqual([
       '20261016',
       '20261024',
+      '20270123',
     ])
     expect(getEventsByStatus('en', beforeCharityConcert).past.map((event) => event.id)).toEqual([
       '20250413',
@@ -269,8 +273,8 @@ describe('public site content', () => {
   })
 
   it('keeps member profiles connected to local images and personal pages', () => {
-    expect(memberContent.en.members).toHaveLength(20)
-    expect(memberContent.zh.members).toHaveLength(20)
+    expect(memberContent.en.members).toHaveLength(21)
+    expect(memberContent.zh.members).toHaveLength(21)
 
     for (const language of ['en', 'zh'] as const) {
       for (const member of memberContent[language].members) {
@@ -297,6 +301,7 @@ describe('public site content', () => {
       'yifei-chong',
       'allbe-yuan',
       'grayson-rotumah',
+      'catherine-grant',
       'yueqi-queenie-li',
       'suraj-landge',
       'alexandra-shepherd',
@@ -312,7 +317,7 @@ describe('public site content', () => {
       'jennifer-chen',
     ])
     expect([...memberContent.en.members].sort((left, right) => left.order - right.order).map((member) => member.order)).toEqual([
-      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
     ])
     expect(aboutContent.en.sections[2]?.title).toBe('Our Artists, Educators and Community Members')
     expect(JSON.stringify(aboutContent.en)).not.toContain('Meet the people behind the music')
@@ -450,8 +455,19 @@ describe('public site content', () => {
       expect(mccsa?.url).toBe('https://mccsa.org.au/resource/community-voices-magazine/')
       expect(mccsa?.title).toContain('Beyond Borders')
 
-      expect(news.updates.items).toHaveLength(3)
+      expect(news.updates.items).toHaveLength(6)
+      expect(news.updates.items.map((item) => item.id)).toEqual([
+        'catherine-grant-advisor',
+        'sa-gov-celebrate-together-4985',
+        'city-of-unley-5000',
+        'gov-grant-15000',
+        'casm-collaboration',
+        'grayson-rotumah-advisor',
+      ])
       const updateTitles = news.updates.items.map((item) => item.title).join(' ')
+      expect(updateTitles).toContain('Catherine Grant')
+      expect(updateTitles).toContain('4,985')
+      expect(updateTitles).toContain('5,000')
       expect(updateTitles).toContain('15,000')
       expect(updateTitles).toContain('CASM')
       expect(updateTitles).toContain('Grayson Rotumah')
@@ -495,7 +511,10 @@ describe('public site content', () => {
         'yifei-chong',
         'allbe-yuan',
       ])
-      expect(advisory.map((member) => member.slug)).toEqual(['grayson-rotumah'])
+      expect(advisory.map((member) => member.slug)).toEqual([
+        'grayson-rotumah',
+        'catherine-grant',
+      ])
       expect(musicians.map((member) => member.slug)).toEqual([
         'yueqi-queenie-li',
         'suraj-landge',

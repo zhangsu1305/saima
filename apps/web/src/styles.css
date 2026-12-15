@@ -1701,6 +1701,21 @@ nav {
   justify-content: center;
 }
 
+.event-poster-duo {
+  align-items: center;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0 auto 36px auto;
+  max-width: 1080px;
+}
+
+@media (max-width: 760px) {
+  .event-poster-duo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .event-poster img {
   border: 1px solid var(--saima-border);
   height: auto;

@@ -46,6 +46,10 @@ export type EventArticle = TextBlock & {
     label: string
     url: string
   }
+  secondaryPosterImage?: {
+    label: string
+    url: string
+  }
   programImage?: {
     label: string
     url: string

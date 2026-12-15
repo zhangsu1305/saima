@@ -63,6 +63,7 @@ const memberImages = {
   truc: '/images/saima/members/Truc.jpg',
   grayson: '/images/saima/members/Grayson.jpg',
   paulo: '/images/saima/members/Paulo.jpg',
+  catherineGrant: '/images/saima/members/CatherineGrant.jpg',
 } as const
 
 export const memberContent: Localized<MemberContent> = {
@@ -149,7 +150,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 9,
+        order: 10,
         category: 'member-musician',
         slug: 'suraj-landge',
         href: '/members/suraj-landge',
@@ -168,7 +169,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 10,
+        order: 11,
         category: 'member-musician',
         slug: 'alexandra-shepherd',
         href: '/members/alexandra-shepherd',
@@ -240,7 +241,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 8,
+        order: 9,
         category: 'member-musician',
         slug: 'yueqi-queenie-li',
         href: '/members/yueqi-queenie-li',
@@ -262,7 +263,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 11,
+        order: 12,
         category: 'member-musician',
         slug: 'baoshan-wu',
         href: '/members/baoshan-wu',
@@ -283,7 +284,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 13,
+        order: 14,
         category: 'member-musician',
         slug: 'xiaoke-yang',
         href: '/members/xiaoke-yang',
@@ -302,7 +303,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 14,
+        order: 15,
         category: 'member-musician',
         slug: 'yishan-teresa-chen',
         href: '/members/yishan-teresa-chen',
@@ -321,7 +322,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 15,
+        order: 16,
         category: 'member-musician',
         slug: 'bowen-huang',
         href: '/members/bowen-huang',
@@ -341,7 +342,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 16,
+        order: 17,
         category: 'member-musician',
         slug: 'harper-ou',
         href: '/members/harper-ou',
@@ -361,7 +362,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 17,
+        order: 18,
         category: 'member-musician',
         slug: 'kate-wang',
         href: '/members/kate-wang',
@@ -379,7 +380,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 18,
+        order: 19,
         category: 'member-musician',
         slug: 'truc-nguyen',
         href: '/members/truc-nguyen',
@@ -411,7 +412,26 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 12,
+        order: 8,
+        category: 'advisory-panel',
+        slug: 'catherine-grant',
+        href: '/members/catherine-grant',
+        name: 'Associate Professor Catherine Grant',
+        role: 'Academic and Cultural Sustainability Advisor',
+        specialty:
+          'Cultural sustainability / Intangible cultural heritage / Queensland Conservatorium, Griffith University',
+        image: memberImages.catherineGrant,
+        summary:
+          'Associate Professor at the Queensland Conservatorium, Griffith University, specialising in cultural sustainability, intangible cultural heritage and social justice through music.',
+        bio: [
+          'Catherine Grant is an Associate Professor at the Queensland Conservatorium, Griffith University, Australia. An educator, researcher and musician, she specialises in cultural sustainability, intangible cultural heritage and social justice through music.',
+          'Her research explores the sustainability of musical traditions, intergenerational cultural transmission and the role of music in fostering social change. She has led international research collaborations bringing together artists, scholars and cultural practitioners across five continents.',
+          'Catherine is the author of two books published by Oxford University Press, Music Endangerment: How Language Maintenance Can Help (2014) and Sounding Good: Advancing Cultural Sustainability and Social Justice through Music (2025). She was awarded the Australian Future Justice Medal in 2015 for her contributions to cultural sustainability.',
+          'As SAIMA’s Academic and Cultural Sustainability Advisor, Catherine brings her academic expertise and international perspective to the Association’s commitment to cultural diversity, intercultural dialogue, community engagement and the continuity of musical traditions across generations.',
+        ],
+      },
+      {
+        order: 13,
         category: 'member-musician',
         slug: 'paulo-santos',
         href: '/members/paulo-santos',
@@ -427,7 +447,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 19,
+        order: 20,
         category: 'project-operations-team',
         slug: 'catherine-jiang',
         href: '/members/catherine-jiang',
@@ -444,7 +464,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 20,
+        order: 21,
         category: 'project-operations-team',
         slug: 'jennifer-chen',
         href: '/members/jennifer-chen',
@@ -540,7 +560,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 9,
+        order: 10,
         category: 'member-musician',
         slug: 'suraj-landge',
         href: '/members/suraj-landge',
@@ -558,7 +578,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 10,
+        order: 11,
         category: 'member-musician',
         slug: 'alexandra-shepherd',
         href: '/members/alexandra-shepherd',
@@ -626,7 +646,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 8,
+        order: 9,
         category: 'member-musician',
         slug: 'yueqi-queenie-li',
         href: '/members/yueqi-queenie-li',
@@ -647,7 +667,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 11,
+        order: 12,
         category: 'member-musician',
         slug: 'baoshan-wu',
         href: '/members/baoshan-wu',
@@ -667,7 +687,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 13,
+        order: 14,
         category: 'member-musician',
         slug: 'xiaoke-yang',
         href: '/members/xiaoke-yang',
@@ -685,7 +705,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 14,
+        order: 15,
         category: 'member-musician',
         slug: 'yishan-teresa-chen',
         href: '/members/yishan-teresa-chen',
@@ -703,7 +723,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 15,
+        order: 16,
         category: 'member-musician',
         slug: 'bowen-huang',
         href: '/members/bowen-huang',
@@ -722,7 +742,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 16,
+        order: 17,
         category: 'member-musician',
         slug: 'harper-ou',
         href: '/members/harper-ou',
@@ -741,7 +761,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 17,
+        order: 18,
         category: 'member-musician',
         slug: 'kate-wang',
         href: '/members/kate-wang',
@@ -758,7 +778,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 18,
+        order: 19,
         category: 'member-musician',
         slug: 'truc-nguyen',
         href: '/members/truc-nguyen',
@@ -788,7 +808,25 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 12,
+        order: 8,
+        category: 'advisory-panel',
+        slug: 'catherine-grant',
+        href: '/members/catherine-grant',
+        name: 'Catherine Grant 副教授',
+        role: '学术与文化可持续发展顾问',
+        specialty: '文化可持续发展 / 非物质文化遗产 / 格里菲斯大学昆士兰音乐学院',
+        image: memberImages.catherineGrant,
+        summary:
+          '澳大利亚格里菲斯大学昆士兰音乐学院副教授，专注于音乐文化可持续发展、非物质文化遗产及音乐推动社会公正研究。',
+        bio: [
+          'Catherine Grant 是澳大利亚格里菲斯大学昆士兰音乐学院（Queensland Conservatorium, Griffith University）副教授。作为教育家、研究者与音乐人，她的研究专长涵盖文化可持续发展、非物质文化遗产以及通过音乐促进社会公正。',
+          '她的学术研究聚焦于音乐传统的活态存续、代际文化传承，以及音乐在推动社会变革中的重要作用。她曾牵头跨越五大洲的国际研究合作项目，汇聚世界各地的艺术家、学者与文化实践者。',
+          'Catherine 著有两部由牛津大学出版社（Oxford University Press）出版的专著：《Music Endangerment: How Language Maintenance Can Help》（2014）及《Sounding Good: Advancing Cultural Sustainability and Social Justice through Music》（2025）。2015 年，她因在文化可持续发展领域的杰出贡献荣获澳大利亚未来公正奖章（Australian Future Justice Medal）。',
+          '作为 SAIMA 学术与文化可持续发展顾问，Catherine 以其深厚的学术造诣与国际视野，助力协会践行文化多样性、跨文化对话、社区参与以及音乐传统代际传承的长期使命。',
+        ],
+      },
+      {
+        order: 13,
         category: 'member-musician',
         slug: 'paulo-santos',
         href: '/members/paulo-santos',
@@ -803,7 +841,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 19,
+        order: 20,
         category: 'project-operations-team',
         slug: 'catherine-jiang',
         href: '/members/catherine-jiang',
@@ -819,7 +857,7 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 20,
+        order: 21,
         category: 'project-operations-team',
         slug: 'jennifer-chen',
         href: '/members/jennifer-chen',

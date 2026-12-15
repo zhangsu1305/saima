@@ -437,11 +437,20 @@ function EventArticleSection({
 function EventOverview({ event, labels, posterImage }: { event: EventArticle; labels: EventLabels; posterImage: EventArticle['posterImage'] | undefined }) {
   return (
     <section className="public-section" id="overview">
-      {posterImage && (
+      {posterImage && event.secondaryPosterImage ? (
+        <div className="event-poster-duo">
+          <div className="event-poster">
+            <img src={posterImage.url} alt={posterImage.label} />
+          </div>
+          <div className="event-poster">
+            <img src={event.secondaryPosterImage.url} alt={event.secondaryPosterImage.label} />
+          </div>
+        </div>
+      ) : posterImage ? (
         <div className="event-poster">
           <img src={posterImage.url} alt={posterImage.label} />
         </div>
-      )}
+      ) : null}
       <article className="event-row rich-event-row">
         <time>{event.date}</time>
         <div className="event-overview-body">

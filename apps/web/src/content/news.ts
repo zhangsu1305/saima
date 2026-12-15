@@ -136,6 +136,24 @@ export const newsContent: Localized<NewsContent> = {
         'Key milestones, grants, and partnerships shaping SAIMA’s artistic and community programs.',
       items: [
         {
+          id: 'catherine-grant-advisor',
+          category: 'Advisory Appointment',
+          title:
+            'SAIMA Welcomes Associate Professor Catherine Grant of Griffith University as Academic and Cultural Sustainability Advisor',
+        },
+        {
+          id: 'sa-gov-celebrate-together-4985',
+          category: 'Grant & Funding',
+          title:
+            'SAIMA Secures $4,985 in Funding from the South Australian Government through the Celebrate Together Grants Program',
+        },
+        {
+          id: 'city-of-unley-5000',
+          category: 'Grant & Funding',
+          title:
+            'SAIMA Receives $5,000 from the City of Unley through its 2026–27 Community Grants Program',
+        },
+        {
           id: 'gov-grant-15000',
           category: 'Grant & Funding',
           title: 'SAIMA Secures $15,000 Australian Government Grant',
@@ -240,6 +258,24 @@ export const newsContent: Localized<NewsContent> = {
       title: '协会新闻与重大进展',
       summary: '推动 SAIMA 艺术项目、政府资助与跨文化合作迈向新阶段的重要公告。',
       items: [
+        {
+          id: 'catherine-grant-advisor',
+          category: '顾问任命',
+          title:
+            'SAIMA 诚邀格里菲斯大学（Griffith University）Catherine Grant 副教授担任学术与文化可持续发展顾问',
+        },
+        {
+          id: 'sa-gov-celebrate-together-4985',
+          category: '政府资助',
+          title:
+            'SAIMA 成功获批南澳大利亚州政府 Celebrate Together 资助项目 4,985 澳元拨款',
+        },
+        {
+          id: 'city-of-unley-5000',
+          category: '政府资助',
+          title:
+            'SAIMA 获颁昂利市（City of Unley）2026–27 社区资助项目 5,000 澳元资助',
+        },
         {
           id: 'gov-grant-15000',
           category: '政府资助',
