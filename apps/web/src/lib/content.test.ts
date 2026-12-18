@@ -8,7 +8,7 @@ import { eventAssetUrl, eventsContent, findEvent, getEventsByStatus, getEventSta
 import { galleryContent } from '../content/gallery'
 import { homeContent } from '../content/home'
 import { membershipContent } from '../content/membership'
-import { memberContent } from '../content/members'
+import { getMembersByCategory, memberContent } from '../content/members'
 import { newsContent } from '../content/news'
 import { isPublicRouteEnabled, publicRoutePaths, sharedContent, siteImages, temporarilyDisabledPublicRoutes } from '../content/shared'
 import { youthContent } from '../content/youth'
@@ -17,6 +17,7 @@ const implementedPublicRoutes = new Set([
   '/',
   '/about',
   '/about-details',
+  '/first-nations',
   '/events',
   '/events/20240930',
   '/events/20250413',
@@ -273,8 +274,8 @@ describe('public site content', () => {
   })
 
   it('keeps member profiles connected to local images and personal pages', () => {
-    expect(memberContent.en.members).toHaveLength(21)
-    expect(memberContent.zh.members).toHaveLength(21)
+    expect(memberContent.en.members).toHaveLength(26)
+    expect(memberContent.zh.members).toHaveLength(26)
 
     for (const language of ['en', 'zh'] as const) {
       for (const member of memberContent[language].members) {
@@ -311,13 +312,18 @@ describe('public site content', () => {
       'yishan-teresa-chen',
       'truc-nguyen',
       'bowen-huang',
+      'sarah-straschko',
       'harper-ou',
+      'lorenzo-anderson',
       'kate-wang',
+      'naomi-hicks',
+      'maureen-humes',
+      'demo-hall',
       'catherine-jiang',
       'jennifer-chen',
     ])
     expect([...memberContent.en.members].sort((left, right) => left.order - right.order).map((member) => member.order)).toEqual([
-      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
     ])
     expect(aboutContent.en.sections[2]?.title).toBe('Our Artists, Educators and Community Members')
     expect(JSON.stringify(aboutContent.en)).not.toContain('Meet the people behind the music')
@@ -490,18 +496,11 @@ describe('public site content', () => {
     expect(aboutContent.zh.organizationSections.projectOperationsTeam.title).toBe('项目及运营团队')
 
     for (const language of ['en', 'zh'] as const) {
-      const exec = memberContent[language].members.filter(
-        (member) => member.category === 'executive-committee',
-      )
-      const advisory = memberContent[language].members.filter(
-        (member) => member.category === 'advisory-panel',
-      )
-      const musicians = [...memberContent[language].members]
-        .filter((member) => member.category === 'member-musician')
-        .sort((left, right) => left.order - right.order)
-      const projectOps = memberContent[language].members.filter(
-        (member) => member.category === 'project-operations-team',
-      )
+      const exec = getMembersByCategory(language, 'executive-committee')
+      const advisory = getMembersByCategory(language, 'advisory-panel')
+      const musicians = getMembersByCategory(language, 'member-musician')
+      const firstNations = getMembersByCategory(language, 'first-nations')
+      const projectOps = getMembersByCategory(language, 'project-operations-team')
 
       expect(exec.map((member) => member.slug)).toEqual([
         'elsa-yiyin-tian',
@@ -525,8 +524,20 @@ describe('public site content', () => {
         'yishan-teresa-chen',
         'truc-nguyen',
         'bowen-huang',
+        'sarah-straschko',
         'harper-ou',
+        'lorenzo-anderson',
         'kate-wang',
+        'naomi-hicks',
+        'maureen-humes',
+        'demo-hall',
+      ])
+      expect(firstNations.map((member) => member.slug)).toEqual([
+        'grayson-rotumah',
+        'lorenzo-anderson',
+        'naomi-hicks',
+        'maureen-humes',
+        'demo-hall',
       ])
       expect(projectOps.map((member) => member.slug)).toEqual([
         'catherine-jiang',

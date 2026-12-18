@@ -61,13 +61,23 @@ export function SiteHeader() {
         </span>
       </Link>
       <nav aria-label="Primary navigation">
-        {content.navItems.map((item) =>
-          'children' in item && item.children?.length ? (
+        {content.navItems.map((item) => {
+          const isDropdownActive =
+            'children' in item && item.children?.length
+              ? pathname === item.to ||
+                pathname.startsWith(`${item.to}/`) ||
+                pathname.startsWith(`${item.to}-`) ||
+                item.children.some(
+                  (child) => pathname === child.to || pathname.startsWith(`${child.to}/`),
+                )
+              : false
+
+          return 'children' in item && item.children?.length ? (
             <DropdownMenu key={item.to}>
               <DropdownMenuTrigger asChild>
                 <button
                   type="button"
-                  className={`nav-link nav-dropdown-trigger ${pathname.startsWith(item.to) ? 'active' : ''}`}
+                  className={`nav-link nav-dropdown-trigger ${isDropdownActive ? 'active' : ''}`}
                 >
                   {item.label}
                   <ChevronDown size={14} aria-hidden="true" />
@@ -89,8 +99,8 @@ export function SiteHeader() {
             <Link key={item.to} to={item.to} className="nav-link" activeProps={{ className: 'active' }}>
               {item.label}
             </Link>
-          ),
-        )}
+          )
+        })}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button className="language-trigger" size="sm" variant="outline" aria-label={content.language.label}>

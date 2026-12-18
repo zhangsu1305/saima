@@ -28,7 +28,13 @@ export const sharedContent = {
     },
     navItems: [
       { label: 'Home', to: '/' },
-      { label: 'About Us', to: '/about' },
+      {
+        label: 'About Us',
+        to: '/about',
+        children: [
+          { label: 'First Nations Artists & Cultural Practitioners', to: '/first-nations' },
+        ],
+      },
       { label: 'Events', to: '/events' },
       { label: 'Youth', to: '/youth' },
       { label: 'Choir', to: '/choir' },
@@ -92,7 +98,13 @@ export const sharedContent = {
     },
     navItems: [
       { label: '首页', to: '/' },
-      { label: '关于我们', to: '/about' },
+      {
+        label: '关于我们',
+        to: '/about',
+        children: [
+          { label: 'First Nations Artists & Cultural Practitioners', to: '/first-nations' },
+        ],
+      },
       { label: '活动', to: '/events' },
       { label: '青少年', to: '/youth' },
       { label: '亲子合唱团', to: '/choir' },

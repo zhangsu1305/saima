@@ -1,14 +1,15 @@
-import type { Localized } from './types'
+import type { Language, Localized } from './types'
 
 export type MemberCategory =
   | 'executive-committee'
   | 'advisory-panel'
   | 'member-musician'
+  | 'first-nations'
   | 'project-operations-team'
 
 export type MemberProfile = {
   order: number
-  category: MemberCategory
+  categories: MemberCategory[]
   slug: string
   href: string
   name: string
@@ -64,6 +65,11 @@ const memberImages = {
   grayson: '/images/saima/members/Grayson.jpg',
   paulo: '/images/saima/members/Paulo.jpg',
   catherineGrant: '/images/saima/members/CatherineGrant.jpg',
+  sarah: '/images/saima/members/Sarah.jpg',
+  lorenzo: '/images/saima/members/Lorenzo.jpg',
+  naomi: '/images/saima/members/Naomi.jpg',
+  maureen: '/images/saima/members/Maureen.jpg',
+  demo: '/images/saima/members/Demo.jpg',
 } as const
 
 export const memberContent: Localized<MemberContent> = {
@@ -85,7 +91,7 @@ export const memberContent: Localized<MemberContent> = {
     members: [
       {
         order: 1,
-        category: 'executive-committee',
+        categories: ['executive-committee'],
         slug: 'elsa-yiyin-tian',
         href: '/members/elsa-yiyin-tian',
         name: 'Elsa Tian',
@@ -111,7 +117,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 2,
-        category: 'executive-committee',
+        categories: ['executive-committee'],
         slug: 'callum-mcging',
         href: '/members/callum-mcging',
         name: 'Callum McGing',
@@ -130,7 +136,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 3,
-        category: 'executive-committee',
+        categories: ['executive-committee'],
         slug: 'sonya-chong',
         href: '/members/sonya-chong',
         name: 'Sonya Chong',
@@ -151,7 +157,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 10,
-        category: 'member-musician',
+        categories: ['member-musician'],
         slug: 'suraj-landge',
         href: '/members/suraj-landge',
         name: 'Suraj Landge',
@@ -170,7 +176,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 12,
-        category: 'member-musician',
+        categories: ['member-musician'],
         slug: 'alexandra-shepherd',
         href: '/members/alexandra-shepherd',
         name: 'Alexandra Shepherd',
@@ -187,7 +193,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 4,
-        category: 'executive-committee',
+        categories: ['executive-committee'],
         slug: 'tina-zhao',
         href: '/members/tina-zhao',
         name: 'Tina Zhao',
@@ -207,7 +213,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 5,
-        category: 'executive-committee',
+        categories: ['executive-committee'],
         slug: 'yifei-chong',
         href: '/members/yifei-chong',
         name: 'Evelyn Chong',
@@ -226,7 +232,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 6,
-        category: 'executive-committee',
+        categories: ['executive-committee'],
         slug: 'allbe-yuan',
         href: '/members/allbe-yuan',
         name: 'Allbe Yuan',
@@ -242,7 +248,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 9,
-        category: 'member-musician',
+        categories: ['member-musician'],
         slug: 'yueqi-queenie-li',
         href: '/members/yueqi-queenie-li',
         name: 'Queenie Li',
@@ -264,7 +270,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 11,
-        category: 'member-musician',
+        categories: ['member-musician'],
         slug: 'baoshan-wu',
         href: '/members/baoshan-wu',
         name: 'Baoshan Wu',
@@ -285,7 +291,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 13,
-        category: 'member-musician',
+        categories: ['member-musician'],
         slug: 'xiaoke-yang',
         href: '/members/xiaoke-yang',
         name: 'Xiaoke Yang',
@@ -304,7 +310,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 15,
-        category: 'member-musician',
+        categories: ['member-musician'],
         slug: 'yishan-teresa-chen',
         href: '/members/yishan-teresa-chen',
         name: 'Teresa Chen',
@@ -323,7 +329,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 17,
-        category: 'member-musician',
+        categories: ['member-musician'],
         slug: 'bowen-huang',
         href: '/members/bowen-huang',
         name: 'Bowen Huang',
@@ -342,8 +348,8 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 18,
-        category: 'member-musician',
+        order: 19,
+        categories: ['member-musician'],
         slug: 'harper-ou',
         href: '/members/harper-ou',
         name: 'Harper Ou',
@@ -362,8 +368,8 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 19,
-        category: 'member-musician',
+        order: 21,
+        categories: ['member-musician'],
         slug: 'kate-wang',
         href: '/members/kate-wang',
         name: 'Kate Wang',
@@ -381,7 +387,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 16,
-        category: 'member-musician',
+        categories: ['member-musician'],
         slug: 'truc-nguyen',
         href: '/members/truc-nguyen',
         name: 'Truc Nguyen',
@@ -397,7 +403,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 7,
-        category: 'advisory-panel',
+        categories: ['advisory-panel', 'first-nations'],
         slug: 'grayson-rotumah',
         href: '/members/grayson-rotumah',
         name: 'Grayson Rotumah',
@@ -413,7 +419,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 8,
-        category: 'advisory-panel',
+        categories: ['advisory-panel'],
         slug: 'catherine-grant',
         href: '/members/catherine-grant',
         name: 'Associate Professor Catherine Grant',
@@ -432,7 +438,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 14,
-        category: 'member-musician',
+        categories: ['member-musician'],
         slug: 'paulo-santos',
         href: '/members/paulo-santos',
         name: 'Paulo Santos',
@@ -447,8 +453,96 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
+        order: 18,
+        categories: ['member-musician'],
+        slug: 'sarah-straschko',
+        href: '/members/sarah-straschko',
+        name: 'Sarah Straschko',
+        role: 'Bandura Performer, Vocalist & Songwriter',
+        specialty: 'Ukrainian Bandura / Songwriting / Traditional & contemporary performance',
+        image: memberImages.sarah,
+        summary:
+          'A charismatic South Australian live performer and songwriter specialising in Ukraine’s national instrument, the Bandura.',
+        bio: [
+          'Sarah Straschko was born in humble outback South Australia but has gained a reputation as a charismatic and distinctive live performer with experience across Australia, the Philippines, Vietnam, and Malaysia. After studying music at the Adelaide Conservatorium and in the United States, Sarah turned her focus to Ukraine’s National Instrument, the Bandura.',
+          'Blending a mix of traditional and contemporary influences, she explored vulnerability through her songwriting, while sharing her expertise in traditional Ukrainian performance. Sarah is passionate about inviting listeners into a moment of temporary escape, while also connecting with the heart and soul of Ukraine.',
+        ],
+      },
+      {
         order: 20,
-        category: 'project-operations-team',
+        categories: ['member-musician', 'first-nations'],
+        slug: 'lorenzo-anderson',
+        href: '/members/lorenzo-anderson',
+        name: 'Lorenzo Anderson',
+        role: 'First Nations Musician, Cultural Performer & Community Educator',
+        specialty: 'Traditional Aboriginal music / Smoking Ceremonies / Pitjantjatjara & Warlpiri',
+        image: memberImages.lorenzo,
+        summary:
+          'A First Nations musician and cultural performer whose practice encompasses traditional Aboriginal music, Smoking Ceremonies, poetry and community education.',
+        bio: [
+          'Lorenzo Anderson is a First Nations musician and cultural performer whose practice encompasses traditional Aboriginal music, performance and the facilitation of Smoking Ceremonies. Through his cultural practice, Lorenzo shares the traditions and living heritage of Aboriginal communities, fostering greater cultural understanding and connection.',
+          'With extensive experience working in the remote Aboriginal community of Lajamanu in the Northern Territory, Lorenzo has dedicated many years to supporting children, young people and community members through education, mentoring and employment services.',
+          'Fluent in Pitjantjatjara and with a good knowledge of Warlpiri, Lorenzo brings a distinctive linguistic and cultural perspective to his artistic and community work. His interest in poetry further enriches his creative expression and connection with language.',
+          'As a member of the South Australia International Musicians Association (SAIMA), Lorenzo contributes to the Association’s commitment to celebrating First Nations cultures, encouraging intercultural dialogue and connecting communities through music and performance.',
+        ],
+      },
+      {
+        order: 22,
+        categories: ['member-musician', 'first-nations'],
+        slug: 'naomi-hicks',
+        href: '/members/naomi-hicks',
+        name: 'Naomi Hicks',
+        role: 'First Nations Vocalist, Traditional Owner & Cultural Practitioner',
+        specialty: 'Song & spoken word / Universal Welcome to Country / Spirit in Unity',
+        image: memberImages.naomi,
+        summary:
+          'A First Nations vocalist, Traditional Owner and cultural practitioner, creator of the Universal Welcome to Country and leader at Spirit in Unity.',
+        bio: [
+          'Naomi Hicks is a First Nations vocalist, Traditional Owner and cultural practitioner with ancestral connections across South Australia, Victoria, Western Australia, the Northern Territory and New South Wales, as well as family connections to eight communities around the world.',
+          'Drawing inspiration from her Ancestors and family heritage, Naomi uses song and spoken word to share deeply personal stories and messages of belonging, spirituality and human connection.',
+          'She is the creator of the Universal Welcome to Country, a distinctive ceremony that honours Traditional Land and celebrates the diversity of those who gather upon it.',
+          'Through her leadership at Spirit in Unity, Naomi brings together cultural education, ceremony and community engagement, creating opportunities for people of diverse backgrounds to connect through shared experiences.',
+        ],
+      },
+      {
+        order: 23,
+        categories: ['member-musician', 'first-nations'],
+        slug: 'maureen-humes',
+        href: '/members/maureen-humes',
+        name: 'Maureen Humes',
+        role: 'First Nations Spiritual Leader, Traditional Owner & Cultural Practitioner',
+        specialty: 'Smoking & Painting Ceremonies / Cultural education / Spirit in Unity',
+        image: memberImages.maureen,
+        summary:
+          'A First Nations spiritual leader, Traditional Owner and cultural practitioner leading Smoking and Painting Ceremonies within the Universal Welcome to Country.',
+        bio: [
+          'Maureen Humes is a First Nations spiritual leader, Traditional Owner and cultural practitioner with deep ancestral roots in South Australia and Western Australia, alongside family connections spanning thirteen communities worldwide.',
+          'Guided by her spiritual connection to her Ancestors and family, Maureen honours the knowledge, wisdom and traditions of past and present generations through her cultural practice.',
+          'Her ceremonial work includes leading the Smoking and Painting Ceremonies within the Universal Welcome to Country, sharing cultural traditions that foster connection, reflection and a deeper appreciation of Country.',
+          'As a leader of Spirit in Unity, Maureen contributes to cultural education and community engagement, encouraging mutual respect and understanding among people from diverse cultural backgrounds.',
+        ],
+      },
+      {
+        order: 24,
+        categories: ['member-musician', 'first-nations'],
+        slug: 'demo-hall',
+        href: '/members/demo-hall',
+        name: 'Demo Hall',
+        role: 'First Nations Vocalist & Recording Artist',
+        specialty: 'Vocal performance / CASM, Adelaide University / Intercultural collaboration',
+        image: memberImages.demo,
+        summary:
+          'A First Nations vocalist and recording artist studying at CASM, Adelaide University, featured on Spirit in Unity (Mother Earth).',
+        bio: [
+          'Demo Hall is a First Nations vocalist and recording artist currently studying at the Centre for Aboriginal Studies in Music (CASM), Adelaide University. His musical journey combines formal music education, First Nations cultural expression and contemporary collaborative performance.',
+          'In 2026, Demo featured on Spirit in Unity (Mother Earth), an EP released by The Voices of Inclusion through RTS Cultural, alongside fellow First Nations artists Naomi Hicks and Maureen Humes. He also featured on the collaborative single Conversation with God, bringing together musicians from diverse cultural backgrounds.',
+          'Through his musical practice, Demo explores the connections between cultural identity, contemporary music and intercultural collaboration.',
+          'As a member of the South Australia International Musicians Association (SAIMA), Demo contributes to the celebration of First Nations musical expression and the development of meaningful artistic connections across cultures.',
+        ],
+      },
+      {
+        order: 25,
+        categories: ['project-operations-team'],
         slug: 'catherine-jiang',
         href: '/members/catherine-jiang',
         name: 'Catherine Jiang',
@@ -464,8 +558,8 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 21,
-        category: 'project-operations-team',
+        order: 26,
+        categories: ['project-operations-team'],
         slug: 'jennifer-chen',
         href: '/members/jennifer-chen',
         name: 'Jennifer Chen',
@@ -498,7 +592,7 @@ export const memberContent: Localized<MemberContent> = {
     members: [
       {
         order: 1,
-        category: 'executive-committee',
+        categories: ['executive-committee'],
         slug: 'elsa-yiyin-tian',
         href: '/members/elsa-yiyin-tian',
         name: 'Elsa Yiyin Tian',
@@ -523,7 +617,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 2,
-        category: 'executive-committee',
+        categories: ['executive-committee'],
         slug: 'callum-mcging',
         href: '/members/callum-mcging',
         name: 'Callum McGing',
@@ -541,7 +635,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 3,
-        category: 'executive-committee',
+        categories: ['executive-committee'],
         slug: 'sonya-chong',
         href: '/members/sonya-chong',
         name: 'Sonya Chong',
@@ -561,7 +655,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 10,
-        category: 'member-musician',
+        categories: ['member-musician'],
         slug: 'suraj-landge',
         href: '/members/suraj-landge',
         name: 'Suraj Landge',
@@ -579,7 +673,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 12,
-        category: 'member-musician',
+        categories: ['member-musician'],
         slug: 'alexandra-shepherd',
         href: '/members/alexandra-shepherd',
         name: 'Alexandra Shepherd',
@@ -595,7 +689,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 4,
-        category: 'executive-committee',
+        categories: ['executive-committee'],
         slug: 'tina-zhao',
         href: '/members/tina-zhao',
         name: 'Tina Zhao',
@@ -614,7 +708,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 5,
-        category: 'executive-committee',
+        categories: ['executive-committee'],
         slug: 'yifei-chong',
         href: '/members/yifei-chong',
         name: 'Yifei Chong',
@@ -632,7 +726,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 6,
-        category: 'executive-committee',
+        categories: ['executive-committee'],
         slug: 'allbe-yuan',
         href: '/members/allbe-yuan',
         name: 'Allbe Yuan',
@@ -647,7 +741,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 9,
-        category: 'member-musician',
+        categories: ['member-musician'],
         slug: 'yueqi-queenie-li',
         href: '/members/yueqi-queenie-li',
         name: 'Yueqi Li',
@@ -668,7 +762,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 11,
-        category: 'member-musician',
+        categories: ['member-musician'],
         slug: 'baoshan-wu',
         href: '/members/baoshan-wu',
         name: 'Baoshan Wu',
@@ -688,7 +782,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 13,
-        category: 'member-musician',
+        categories: ['member-musician'],
         slug: 'xiaoke-yang',
         href: '/members/xiaoke-yang',
         name: 'Xiaoke Yang',
@@ -706,7 +800,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 15,
-        category: 'member-musician',
+        categories: ['member-musician'],
         slug: 'yishan-teresa-chen',
         href: '/members/yishan-teresa-chen',
         name: 'Yishan Chen',
@@ -724,7 +818,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 17,
-        category: 'member-musician',
+        categories: ['member-musician'],
         slug: 'bowen-huang',
         href: '/members/bowen-huang',
         name: 'Bowen Huang',
@@ -742,8 +836,8 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 18,
-        category: 'member-musician',
+        order: 19,
+        categories: ['member-musician'],
         slug: 'harper-ou',
         href: '/members/harper-ou',
         name: 'Harper Ou',
@@ -761,8 +855,8 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 19,
-        category: 'member-musician',
+        order: 21,
+        categories: ['member-musician'],
         slug: 'kate-wang',
         href: '/members/kate-wang',
         name: 'Kate Wang',
@@ -779,7 +873,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 16,
-        category: 'member-musician',
+        categories: ['member-musician'],
         slug: 'truc-nguyen',
         href: '/members/truc-nguyen',
         name: 'Truc Nguyen',
@@ -794,7 +888,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 7,
-        category: 'advisory-panel',
+        categories: ['advisory-panel', 'first-nations'],
         slug: 'grayson-rotumah',
         href: '/members/grayson-rotumah',
         name: 'Grayson Rotumah',
@@ -809,7 +903,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 8,
-        category: 'advisory-panel',
+        categories: ['advisory-panel'],
         slug: 'catherine-grant',
         href: '/members/catherine-grant',
         name: 'Catherine Grant 副教授',
@@ -827,7 +921,7 @@ export const memberContent: Localized<MemberContent> = {
       },
       {
         order: 14,
-        category: 'member-musician',
+        categories: ['member-musician'],
         slug: 'paulo-santos',
         href: '/members/paulo-santos',
         name: 'Paulo Santos',
@@ -841,8 +935,91 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
+        order: 18,
+        categories: ['member-musician'],
+        slug: 'sarah-straschko',
+        href: '/members/sarah-straschko',
+        name: 'Sarah Straschko',
+        role: '班杜拉琴演奏家、歌者及词曲作者',
+        specialty: '乌克兰班杜拉琴（Bandura） / 词曲创作 / 传统与当代演绎',
+        image: memberImages.sarah,
+        summary: '极具舞台魅力的南澳现场表演艺术家与词曲作者，专攻乌克兰民族乐器班杜拉琴（Bandura）。',
+        bio: [
+          'Sarah Straschko 出生于南澳内陆地区，凭借独具魅力且鲜明的现场演出风格，活跃于澳大利亚、菲律宾、越南及马来西亚等地舞台。在阿德莱德音乐学院及美国深造音乐后，她将艺术重心转向乌克兰民族乐器——班杜拉琴（Bandura）。',
+          '她将传统与当代音乐元素巧妙融合，在词曲创作中坦诚探索细腻情感，同时分享自己在乌克兰传统音乐演绎方面的专业造诣，致力于为听众带来片刻抽离喧嚣的音乐体验，并传递乌克兰文化的深邃灵魂。',
+        ],
+      },
+      {
         order: 20,
-        category: 'project-operations-team',
+        categories: ['member-musician', 'first-nations'],
+        slug: 'lorenzo-anderson',
+        href: '/members/lorenzo-anderson',
+        name: 'Lorenzo Anderson',
+        role: '原住民音乐家、文化表演者及社区教育工作者',
+        specialty: '传统原住民音乐 / 烟熏仪式（Smoking Ceremonies） / Pitjantjatjara 与 Warlpiri 语',
+        image: memberImages.lorenzo,
+        summary: '第一民族（First Nations）音乐家与文化表演者，专注传统原住民音乐、烟熏仪式、诗歌创作及偏远社区教育。',
+        bio: [
+          'Lorenzo Anderson 是一位第一民族（First Nations）音乐家与文化表演者，艺术实践涵盖传统原住民音乐、舞台表演及烟熏仪式（Smoking Ceremonies）主持。通过深耕文化实践，Lorenzo 分享原住民社区的传统与活态遗产，促进不同群体之间的文化理解与联结。',
+          '他曾在北领地偏远原住民社区 Lajamanu 长期工作，多年来通过教育、导师辅导与就业支持服务陪伴儿童、青少年及社区成员成长。',
+          '精通 Pitjantjatjara 语并熟稔 Warlpiri 语的 Lorenzo，为他的艺术与社区工作带来了独特的语言与文化视角；他对诗歌的热爱也进一步丰富了他的艺术表达与语言联结。',
+          '作为南澳国际音乐家协会（SAIMA）成员，Lorenzo 积极支持协会礼赞第一民族文化、促进跨文化对话以及通过音乐与表演联结社区的长期使命。',
+        ],
+      },
+      {
+        order: 22,
+        categories: ['member-musician', 'first-nations'],
+        slug: 'naomi-hicks',
+        href: '/members/naomi-hicks',
+        name: 'Naomi Hicks',
+        role: '原住民声乐歌者、传统土地守护者及文化实践者',
+        specialty: '歌唱与口述叙事 / Universal Welcome to Country / Spirit in Unity',
+        image: memberImages.naomi,
+        summary: '第一民族（First Nations）声乐歌者、传统土地守护者（Traditional Owner）与文化实践者，Universal Welcome to Country 创始人。',
+        bio: [
+          'Naomi Hicks 是一位第一民族声乐歌者、传统土地守护者（Traditional Owner）与文化实践者，家族血脉横跨南澳、维多利亚州、西澳、北领地与新南威尔士州，并与全球八个社区有着深厚的家族联结。',
+          '从祖先与家族传承中汲取灵感，Naomi 通过歌声与口述叙事（spoken word），传递关于归属感、精神信仰与人类联结的真挚故事。',
+          '她是“Universal Welcome to Country”仪式的创立者，这一独具特色的仪式旨在致敬传统土地，并礼赞汇聚在这片土地上的多元人群。',
+          '通过她在 Spirit in Unity 的领导工作，Naomi 将文化教育、仪式实践与社区参与融为一体，为不同背景的人们创造通过共同体验建立联结的机会。',
+        ],
+      },
+      {
+        order: 23,
+        categories: ['member-musician', 'first-nations'],
+        slug: 'maureen-humes',
+        href: '/members/maureen-humes',
+        name: 'Maureen Humes',
+        role: '原住民精神领袖、传统土地守护者及文化实践者',
+        specialty: '烟熏与彩绘仪式 / 文化教育 / Spirit in Unity',
+        image: memberImages.maureen,
+        summary: '第一民族（First Nations）精神领袖、传统土地守护者与文化实践者，在 Universal Welcome to Country 中主持烟熏与彩绘仪式。',
+        bio: [
+          'Maureen Humes 是一位第一民族精神领袖、传统土地守护者与文化实践者，在南澳与西澳拥有深厚的祖辈根基，家族联结遍及全球十三个社区。',
+          '在对祖先与家族的精神联结指引下，Maureen 通过文化实践传承并致敬历代先辈与当代人的知识、智慧与传统。',
+          '她的仪式工作包括在 Universal Welcome to Country 中主持烟熏仪式（Smoking Ceremony）与彩绘仪式（Painting Ceremony），分享促进联结、反思与深切理解土地（Country）的文化传统。',
+          '作为 Spirit in Unity 的核心引领者之一，Maureen 积极投身文化教育与社区参与，促进多元文化背景人群之间的相互尊重与理解。',
+        ],
+      },
+      {
+        order: 24,
+        categories: ['member-musician', 'first-nations'],
+        slug: 'demo-hall',
+        href: '/members/demo-hall',
+        name: 'Demo Hall',
+        role: '原住民声乐歌者及唱片艺术家',
+        specialty: '声乐演唱 / 阿德莱德大学原住民音乐研究中心（CASM） / 跨文化合作',
+        image: memberImages.demo,
+        summary: '就读于阿德莱德大学原住民音乐研究中心（CASM）的第一民族声乐歌者及唱片艺术家，参演 EP《Spirit in Unity (Mother Earth)》。',
+        bio: [
+          'Demo Hall 是一位第一民族声乐歌者及唱片艺术家，目前就读于阿德莱德大学原住民音乐研究中心（Centre for Aboriginal Studies in Music, CASM）。他的音乐之路融合了系统音乐教育、第一民族文化表达与当代跨界合作演出。',
+          '2026 年，Demo 携手第一民族艺术家 Naomi Hicks 与 Maureen Humes，共同献声由 The Voices of Inclusion 经 RTS Cultural 发行的 EP 专辑《Spirit in Unity (Mother Earth)》；他亦参演了汇聚多元文化音乐人的合作单曲《Conversation with God》。',
+          '通过音乐实践，Demo 深入探索文化身份、当代音乐与跨文化艺术合作之间的联结。',
+          '作为南澳国际音乐家协会（SAIMA）成员，Demo 致力于弘扬第一民族音乐表达，并推动跨文化之间富有深度的艺术联结。',
+        ],
+      },
+      {
+        order: 25,
+        categories: ['project-operations-team'],
         slug: 'catherine-jiang',
         href: '/members/catherine-jiang',
         name: 'Catherine Jiang',
@@ -857,8 +1034,8 @@ export const memberContent: Localized<MemberContent> = {
         ],
       },
       {
-        order: 21,
-        category: 'project-operations-team',
+        order: 26,
+        categories: ['project-operations-team'],
         slug: 'jennifer-chen',
         href: '/members/jennifer-chen',
         name: 'Jennifer Chen',
@@ -873,4 +1050,10 @@ export const memberContent: Localized<MemberContent> = {
       },
     ],
   },
+}
+
+export function getMembersByCategory(language: Language, category: MemberCategory) {
+  return [...memberContent[language].members]
+    .filter((member) => member.categories.includes(category))
+    .sort((left, right) => left.order - right.order)
 }

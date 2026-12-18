@@ -27,7 +27,15 @@ type AboutContent = {
     executiveCommittee: { id: string; title: string; description: string }
     advisoryPanel: { id: string; title: string; description: string }
     memberMusicians: { id: string; title: string; description: string }
+    firstNations: { id: string; title: string; description: string; actionLabel: string }
     projectOperationsTeam: { id: string; title: string; description: string }
+  }
+  firstNationsPage: {
+    eyebrow: string
+    title: string
+    introTitle: string
+    introBody: string
+    backToAbout: string
   }
   cta: {
     title: string
@@ -154,12 +162,27 @@ export const aboutContent: Localized<AboutContent> = {
         description:
           'Performing artists and dedicated music educators sharing their craft through concerts, teaching, and workshops.',
       },
+      firstNations: {
+        id: 'first-nations',
+        title: 'First Nations Artists & Cultural Practitioners',
+        description:
+          'First Nations musicians, Traditional Owners, vocalists, and cultural practitioners collaborating with SAIMA to share living heritage and intercultural dialogue.',
+        actionLabel: 'Explore First Nations Artists',
+      },
       projectOperationsTeam: {
         id: 'project-operations-team',
         title: 'Project & Operations Team',
         description:
           'Coordinators, stage managers, and production volunteers supporting concerts and community projects.',
       },
+    },
+    firstNationsPage: {
+      eyebrow: 'About Us · First Nations',
+      title: 'First Nations Artists & Cultural Practitioners',
+      introTitle: 'Cultural Collaboration & Respect',
+      introBody:
+        'Dedicated space reserved for SAIMA’s statement on First Nations cultural partnerships, artistic collaboration, and respect for Country and Traditional Owners.',
+      backToAbout: 'Back to About Us',
     },
     cta: {
       title: 'Join the movement.',
@@ -278,11 +301,25 @@ export const aboutContent: Localized<AboutContent> = {
         title: '音乐家会员',
         description: '通过音乐会演出、专业教学与工作坊深耕音乐艺术与社区教育的演奏家与教师团队。',
       },
+      firstNations: {
+        id: 'first-nations',
+        title: 'First Nations Artists & Cultural Practitioners',
+        description: '与南澳国际音乐家协会携手推动原住民文化传承、音乐共创与跨文化对话的第一民族艺术家及文化实践者。',
+        actionLabel: '进入原住民艺术家专栏',
+      },
       projectOperationsTeam: {
         id: 'project-operations-team',
         title: '项目及运营团队',
         description: '支持音乐会制作、舞台管理与社区项目落地的统筹及运营志愿团队。',
       },
+    },
+    firstNationsPage: {
+      eyebrow: '关于我们 · 第一民族艺术家',
+      title: 'First Nations Artists & Cultural Practitioners',
+      introTitle: '原住民文化与艺术合作简介（预留位置）',
+      introBody:
+        '本区域预留用于发布南澳国际音乐家协会（SAIMA）关于第一民族文化尊重、艺术合作与社区联结的专题介绍文字。',
+      backToAbout: '返回关于我们',
     },
     cta: {
       title: '加入我们的行动。',

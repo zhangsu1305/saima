@@ -20,6 +20,7 @@ import { Route as CoursesRouteImport } from './routes/courses'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as EventsDetailsRouteImport } from './routes/events-details'
+import { Route as FirstNationsRouteImport } from './routes/first-nations'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as GalleryDetailsRouteImport } from './routes/gallery-details'
 import { Route as LoginRouteImport } from './routes/login'
@@ -109,6 +110,11 @@ const EventsRoute = EventsRouteImport.update({
 const EventsDetailsRoute = EventsDetailsRouteImport.update({
   id: '/events-details',
   path: '/events-details',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FirstNationsRoute = FirstNationsRouteImport.update({
+  id: '/first-nations',
+  path: '/first-nations',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GalleryRoute = GalleryRouteImport.update({
@@ -308,6 +314,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardRouteWithChildren
   '/events': typeof EventsRoute
   '/events-details': typeof EventsDetailsRoute
+  '/first-nations': typeof FirstNationsRoute
   '/gallery': typeof GalleryRoute
   '/gallery-details': typeof GalleryDetailsRoute
   '/login': typeof LoginRoute
@@ -356,6 +363,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardRouteWithChildren
   '/events': typeof EventsRoute
   '/events-details': typeof EventsDetailsRoute
+  '/first-nations': typeof FirstNationsRoute
   '/gallery': typeof GalleryRoute
   '/gallery-details': typeof GalleryDetailsRoute
   '/login': typeof LoginRoute
@@ -405,6 +413,7 @@ export interface FileRoutesById {
   '/dashboard': typeof DashboardRouteWithChildren
   '/events': typeof EventsRoute
   '/events-details': typeof EventsDetailsRoute
+  '/first-nations': typeof FirstNationsRoute
   '/gallery': typeof GalleryRoute
   '/gallery-details': typeof GalleryDetailsRoute
   '/login': typeof LoginRoute
@@ -455,6 +464,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/events'
     | '/events-details'
+    | '/first-nations'
     | '/gallery'
     | '/gallery-details'
     | '/login'
@@ -503,6 +513,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/events'
     | '/events-details'
+    | '/first-nations'
     | '/gallery'
     | '/gallery-details'
     | '/login'
@@ -551,6 +562,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/events'
     | '/events-details'
+    | '/first-nations'
     | '/gallery'
     | '/gallery-details'
     | '/login'
@@ -600,6 +612,7 @@ export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRouteWithChildren
   EventsRoute: typeof EventsRoute
   EventsDetailsRoute: typeof EventsDetailsRoute
+  FirstNationsRoute: typeof FirstNationsRoute
   GalleryRoute: typeof GalleryRoute
   GalleryDetailsRoute: typeof GalleryDetailsRoute
   LoginRoute: typeof LoginRoute
@@ -696,6 +709,13 @@ declare module '@tanstack/react-router' {
       path: '/events-details'
       fullPath: '/events-details'
       preLoaderRoute: typeof EventsDetailsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/first-nations': {
+      id: '/first-nations'
+      path: '/first-nations'
+      fullPath: '/first-nations'
+      preLoaderRoute: typeof FirstNationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gallery': {
@@ -1033,6 +1053,7 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRouteWithChildren,
   EventsRoute: EventsRoute,
   EventsDetailsRoute: EventsDetailsRoute,
+  FirstNationsRoute: FirstNationsRoute,
   GalleryRoute: GalleryRoute,
   GalleryDetailsRoute: GalleryDetailsRoute,
   LoginRoute: LoginRoute,

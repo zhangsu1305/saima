@@ -1,10 +1,10 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { ArrowRight, Users } from 'lucide-react'
 
 import { useLanguage } from '../components/language-provider'
 import { Button } from '../components/ui/button'
 import { aboutContent } from '../content/about'
-import { memberContent, type MemberProfile } from '../content/members'
+import { getMembersByCategory, memberContent, type MemberProfile } from '../content/members'
 
 export const Route = createFileRoute('/about')({ component: About })
 
@@ -12,18 +12,18 @@ function About() {
   const { language } = useLanguage()
   const content = aboutContent[language]
   const membersContent = memberContent[language]
-  const members = [...membersContent.members].sort((left, right) => left.order - right.order)
-  const founder = members[0]
-  const executiveCommittee = members.filter((member) => member.category === 'executive-committee')
-  const advisoryPanel = members.filter((member) => member.category === 'advisory-panel')
-  const memberMusicians = members.filter((member) => member.category === 'member-musician')
-  const projectOperationsTeam = members.filter((member) => member.category === 'project-operations-team')
+  const executiveCommittee = getMembersByCategory(language, 'executive-committee')
+  const founder = executiveCommittee[0]
+  const advisoryPanel = getMembersByCategory(language, 'advisory-panel')
+  const memberMusicians = getMembersByCategory(language, 'member-musician')
+  const projectOperationsTeam = getMembersByCategory(language, 'project-operations-team')
   const org = content.organizationSections
 
   const sectionAnchors = [
     org.executiveCommittee,
     org.advisoryPanel,
     org.memberMusicians,
+    org.firstNations,
     org.projectOperationsTeam,
   ]
 
@@ -102,6 +102,21 @@ function About() {
         viewProfileLabel={membersContent.labels.viewProfile}
         emptyStatus={org.toBeAnnounced}
       />
+
+      <section className="public-section" id={org.firstNations.id}>
+        <div className="first-nations-callout-card">
+          <div>
+            <span className="eyebrow">{org.eyebrow}</span>
+            <h2>{org.firstNations.title}</h2>
+            <p>{org.firstNations.description}</p>
+          </div>
+          <Button asChild>
+            <Link to="/first-nations">
+              {org.firstNations.actionLabel} <ArrowRight size={16} />
+            </Link>
+          </Button>
+        </div>
+      </section>
 
       <OrgMemberSection
         id={org.projectOperationsTeam.id}
